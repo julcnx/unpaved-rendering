@@ -33,7 +33,7 @@ await page.evaluate(() => document.querySelectorAll('.photos .grid figure').forE
   img.replaceWith(wrap);
   wrap.append(img);
   const credit = document.createElement('span');
-  credit.textContent = span.querySelector('a').textContent;
+  credit.textContent = '@' + span.querySelector('a').textContent;
   credit.style.cssText = 'position:absolute;right:6px;bottom:4px;font-size:9px;color:rgba(255,255,255,.85);text-shadow:0 0 3px rgba(0,0,0,.8),0 0 1px rgba(0,0,0,.9)';
   wrap.append(credit);
   span.remove();
