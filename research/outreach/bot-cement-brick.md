@@ -4,6 +4,8 @@ Status 2026-11-16: drafts only, nothing posted. Mateusz Konieczny offered to run
 
 **Status 2026-11-23: topic posted, waiting for comments.** https://community.openstreetmap.org/t/proposed-bot-edits-surface-cement-to-concrete-and-surface-brick-to-bricks-on-highways-worldwide-recurring/150534 . Mateusz OK'd the pages in post 15 of 105361; both wiki pages link the topic; reply posted in 105361 (post 16). The bot runs only after an explicit OK in the topic.
 
+**Status 2026-11-30: no objections, quiet since post 8 (2026-11-24).** Replies: jimkats OK for Greece (posts 2, 8), Matija's broken links fixed (posts 3, 5), Mateusz (post 7) thinks iD handling may not be needed once the bot has run. Plan: on **2026-12-07** (two weeks after posting) post the go-ahead below (section 6). The id-tagging-schema issue waits until after the run, then check what is left.
+
 **Earlier, 2026-11-16: waiting for Mateusz's review.** Both documentation pages created by Julien (section 4) and Mateusz asked in the bot thread to check them. Post the merged topic (section 3) when he answers OK, or on **2026-11-21** (5 days) without an answer. Then put the topic link in both pages and reply in the bot thread with it.
 
 **Found 2026-11-17: iD suggests both values.** iD's surface field adds taginfo values with more than 100 uses or a wiki page, minus values in id-tagging-schema `data/deprecated.json` ([combo.js](https://github.com/openstreetmap/iD/blob/v2.37.3/modules/ui/fields/combo.js), [taginfo.js](https://github.com/openstreetmap/iD/blob/v2.37.3/modules/services/taginfo.js) `filterValues`). `cement` (2,688) and `brick` (8,326) both pass and are not in deprecated.json, so iD offers them next to `concrete` and `bricks`. That likely explains why `brick` keeps growing. Fix: an id-tagging-schema issue or PR adding `{"old": {"surface": "cement"}, "replace": {"surface": "concrete"}}` and `{"old": {"surface": "brick"}, "replace": {"surface": "bricks"}}` to deprecated.json. That removes them from the list and makes iD offer the upgrade when someone edits such a way. No existing issue (searched 2026-11-17). Do it after the bot topic is accepted, and link the topic.
@@ -450,4 +452,18 @@ these red boxes manage to be both annoying and useless (sometimes they manage to
 [/quote]
 
 OK, I dropped the PossibleSynonym idea. Thanks for adding them to your dubious-tags list.
+```
+
+## 6. Go-ahead post (2026-12-07, if still no objections)
+
+Post at: https://community.openstreetmap.org/t/150534
+
+```markdown
+Two weeks on and no objections, so from my side both edits are ready to go. @Mateusz_Konieczny, could you run them when you have time?
+
+[quote="Mateusz_Konieczny, post:7, topic:150534"]
+well, if this bot is approved and run hopefully number will be low enough to make special handling no longer necessary
+[/quote]
+
+Agreed, I'll hold off on the iD issue and check the numbers after the run.
 ```
