@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="osm-cli" upload="true">
+ <node id="11173253253" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2062333" lon="104.3125242" />
+ <node id="11173253254" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2060453" lon="104.3126945" />
+ <node id="11173253255" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2057955" lon="104.3128263" />
+ <node id="11173253256" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2051764" lon="104.3130216" />
+ <node id="11173253257" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2040332" lon="104.3133600" />
+ <node id="11173253258" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2033743" lon="104.3135553" />
+ <node id="11173253259" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2030139" lon="104.3136893" />
+ <node id="11173253260" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2027950" lon="104.3138165" />
+ <node id="11173253261" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2025208" lon="104.3140663" />
+ <node id="11173253262" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2021914" lon="104.3144251" />
+ <node id="11173253263" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2020764" lon="104.3145728" />
+ <node id="11173253264" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2019482" lon="104.3148044" />
+ <node id="11173253265" visible="true" version="2" changeset="145819608" timestamp="2024-01-03T01:16:45Z" user="FaroRiver" uid="20109078" lat="13.2018817" lon="104.3149807" />
+ <node id="11173253266" visible="true" version="2" changeset="145819608" timestamp="2024-01-03T01:16:45Z" user="FaroRiver" uid="20109078" lat="13.2018608" lon="104.3150704" />
+ <node id="11173253267" visible="true" version="2" changeset="145819608" timestamp="2024-01-03T01:16:45Z" user="FaroRiver" uid="20109078" lat="13.2018927" lon="104.3152227" />
+ <node id="11173253268" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2021980" lon="104.3160626" />
+ <node id="11173253269" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2025363" lon="104.3171573" />
+ <node id="11173253270" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2026823" lon="104.3178114" />
+ <node id="11173253271" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2027508" lon="104.3187335" />
+ <node id="11173253272" visible="true" version="2" changeset="161935491" timestamp="2025-01-30T12:29:29Z" user="GubanDesert" uid="21272439" lat="13.2028740" lon="104.3198232" />
+ <node id="11173253273" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2033544" lon="104.3202961" />
+ <node id="11173253274" visible="true" version="2" changeset="170339899" timestamp="2025-08-12T12:35:09Z" user="KwandoRiver" uid="19245860" lat="13.2040765" lon="104.3235712" />
+ <node id="11173253275" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2040885" lon="104.3236528" />
+ <node id="11173253296" visible="true" version="1" changeset="140918411" timestamp="2023-09-07T02:00:54Z" user="thebMeta" uid="17511293" lat="13.2062866" lon="104.3124455" />
+ <node id="12543600095" visible="true" version="1" changeset="161935491" timestamp="2025-01-30T12:29:29Z" user="GubanDesert" uid="21272439" lat="13.2028254" lon="104.3197699" />
+ <node id="12543600096" visible="true" version="1" changeset="161935491" timestamp="2025-01-30T12:29:29Z" user="GubanDesert" uid="21272439" lat="13.2028092" lon="104.3196922" />
+ <node id="12543600097" visible="true" version="1" changeset="161935491" timestamp="2025-01-30T12:29:29Z" user="GubanDesert" uid="21272439" lat="13.2033933" lon="104.3203429" />
+ <node id="12543600098" visible="true" version="1" changeset="161935491" timestamp="2025-01-30T12:29:29Z" user="GubanDesert" uid="21272439" lat="13.2034183" lon="104.3203956" />
+ <way id="1205666792" visible="true" version="2" changeset="161935491" timestamp="2025-01-30T12:29:29Z" user="GubanDesert" uid="21272439" action="modify">
+  <nd ref="11173253296" />
+  <nd ref="11173253253" />
+  <nd ref="11173253254" />
+  <nd ref="11173253255" />
+  <nd ref="11173253256" />
+  <nd ref="11173253257" />
+  <nd ref="11173253258" />
+  <nd ref="11173253259" />
+  <nd ref="11173253260" />
+  <nd ref="11173253261" />
+  <nd ref="11173253262" />
+  <nd ref="11173253263" />
+  <nd ref="11173253264" />
+  <nd ref="11173253265" />
+  <nd ref="11173253266" />
+  <nd ref="11173253267" />
+  <nd ref="11173253268" />
+  <nd ref="11173253269" />
+  <nd ref="11173253270" />
+  <nd ref="11173253271" />
+  <nd ref="12543600096" />
+  <nd ref="12543600095" />
+  <nd ref="11173253272" />
+  <nd ref="11173253273" />
+  <nd ref="12543600097" />
+  <nd ref="12543600098" />
+  <nd ref="11173253274" />
+  <nd ref="11173253275" />
+  <tag k="description" v="he road connects Thnal Ta Set village in Kork Thlok Kraom commune with Mkak village in Kork Thlok Leu commune. It is 10.9 km long and classified as a Class 3 Tertiary Road (T3). There are 13 beneficiary villages within this corridor with a combined popula" />
+  <tag k="highway" v="unclassified" />
+  <tag k="lanes" v="2" />
+  <tag k="maxspeed" v="40, 60" />
+  <tag k="name" v="Thnal Ta Set to Kok Thlok (RID4CAM Project 2023)" />
+  <tag k="surface" v="chipseal" />
+ </way>
+</osm>
