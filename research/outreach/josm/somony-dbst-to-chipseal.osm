@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="osm-cli" upload="true">
+ <node id="4148231783" visible="true" version="3" changeset="60781569" timestamp="2018-07-17T04:20:06Z" user="imiii" uid="21298" lat="13.8123397" lon="104.7115727" />
+ <node id="4148231784" visible="true" version="4" changeset="70195493" timestamp="2019-05-13T14:33:49Z" user="saranotsarah" uid="9008117" lat="13.8197695" lon="104.7107438" />
+ <node id="5567751034" visible="true" version="1" changeset="58277500" timestamp="2018-04-20T21:56:33Z" user="Wonderworld" uid="6907857" lat="13.8103887" lon="104.7126136" />
+ <node id="5567751035" visible="true" version="1" changeset="58277500" timestamp="2018-04-20T21:56:33Z" user="Wonderworld" uid="6907857" lat="13.8109367" lon="104.7123736" />
+ <node id="5567751036" visible="true" version="1" changeset="58277500" timestamp="2018-04-20T21:56:33Z" user="Wonderworld" uid="6907857" lat="13.8116423" lon="104.7120256" />
+ <node id="5567751037" visible="true" version="3" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8130513" lon="104.7108779" />
+ <node id="5567751039" visible="true" version="3" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8132652" lon="104.7106793" />
+ <node id="5567751041" visible="true" version="3" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8136042" lon="104.7104551" />
+ <node id="5567751043" visible="true" version="3" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8161506" lon="104.7105763" />
+ <node id="12031758365" visible="true" version="1" changeset="153514183" timestamp="2024-07-03T18:15:15Z" user="GeoMechain" uid="10398640" lat="13.8100507" lon="104.7127673" />
+ <node id="12031758375" visible="true" version="1" changeset="153514183" timestamp="2024-07-03T18:15:15Z" user="GeoMechain" uid="10398640" lat="13.8099193" lon="104.7128270" />
+ <node id="14109331444" visible="true" version="1" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8134366" lon="104.7105345" />
+ <node id="14109331445" visible="true" version="1" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8146149" lon="104.7104792" />
+ <node id="14109331446" visible="true" version="1" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8140835" lon="104.7104441" />
+ <node id="14109331447" visible="true" version="1" changeset="187779654" timestamp="2026-08-21T07:43:34Z" user="Rorfyin" uid="23492070" lat="13.8137935" lon="104.7104304" />
+ <way id="582056376" visible="true" version="9" changeset="189715837" timestamp="2026-09-29T08:50:18Z" user="Somony" uid="20510109" action="modify">
+  <nd ref="4148231784" />
+  <nd ref="5567751043" />
+  <nd ref="14109331445" />
+  <nd ref="14109331446" />
+  <nd ref="14109331447" />
+  <nd ref="5567751041" />
+  <nd ref="14109331444" />
+  <nd ref="5567751039" />
+  <nd ref="5567751037" />
+  <nd ref="4148231783" />
+  <nd ref="5567751036" />
+  <nd ref="5567751035" />
+  <nd ref="5567751034" />
+  <nd ref="12031758365" />
+  <nd ref="12031758375" />
+  <tag k="highway" v="secondary" />
+  <tag k="lanes" v="2" />
+  <tag k="maxspeed" v="60" />
+  <tag k="name" v="MRD-010-T1-42.26km(Kulen-SKT)" />
+  <tag k="oneway" v="no" />
+  <tag k="ref" v="010-T1" />
+  <tag k="surface" v="chipseal" />
+ </way>
+</osm>

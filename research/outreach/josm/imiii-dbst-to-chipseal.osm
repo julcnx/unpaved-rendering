@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="osm-cli" upload="true">
+ <node id="4328802795" visible="true" version="2" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1081781" lon="103.3060083" />
+ <node id="4328802802" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.1107951" lon="103.3096454" />
+ <node id="11093571918" visible="true" version="2" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1106476" lon="103.3059400" />
+ <node id="11093571919" visible="true" version="1" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.1125517" lon="103.3046365" />
+ <node id="13030743644" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1171767" lon="103.3009350" />
+ <node id="13030743645" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1146119" lon="103.3030379" />
+ <node id="13030743647" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1105462" lon="103.3031082" />
+ <node id="13030743648" visible="true" version="2" changeset="180755822" timestamp="2026-04-02T08:41:27Z" user="Rorfyin" uid="23492070" lat="14.1103645" lon="103.2967531" />
+ <node id="13030743649" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1105179" lon="103.3011385" />
+ <node id="13030743650" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1105644" lon="103.3043736" />
+ <node id="13030743651" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1112043" lon="103.3056933" />
+ <node id="13030743652" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1115919" lon="103.3053097" />
+ <node id="13030743669" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1075368" lon="103.3060436" />
+ <node id="13030743671" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1057233" lon="103.3061251" />
+ <node id="13030743672" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1062938" lon="103.3060835" />
+ <node id="13030743673" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1105097" lon="103.3059561" />
+ <node id="13030743675" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1077146" lon="103.3060379" />
+ <node id="13030743689" visible="true" version="1" changeset="169588361" timestamp="2025-07-28T02:47:58Z" user="imiii" uid="21298" lat="14.1106903" lon="103.3072186" />
+ <way id="1417974060" visible="true" version="2" changeset="180770784" timestamp="2026-04-02T14:19:42Z" user="LakePeipus" uid="16853698" action="modify">
+  <nd ref="13030743644" />
+  <nd ref="13030743645" />
+  <nd ref="11093571919" />
+  <nd ref="13030743652" />
+  <nd ref="13030743651" />
+  <nd ref="11093571918" />
+  <nd ref="13030743673" />
+  <nd ref="4328802795" />
+  <nd ref="13030743675" />
+  <nd ref="13030743669" />
+  <nd ref="13030743672" />
+  <nd ref="13030743671" />
+  <tag k="highway" v="residential" />
+  <tag k="maxspeed" v="40,60" />
+  <tag k="name" v="Road under MRD" />
+  <tag k="surface" v="chipseal" />
+ </way>
+ <way id="1417974062" visible="true" version="2" changeset="180770784" timestamp="2026-04-02T14:19:42Z" user="LakePeipus" uid="16853698" action="modify">
+  <nd ref="13030743648" />
+  <nd ref="13030743649" />
+  <nd ref="13030743647" />
+  <nd ref="13030743650" />
+  <nd ref="11093571918" />
+  <nd ref="13030743689" />
+  <nd ref="4328802802" />
+  <tag k="highway" v="residential" />
+  <tag k="maxspeed" v="40,60" />
+  <tag k="name" v="Road under MRD" />
+  <tag k="surface" v="chipseal" />
+ </way>
+</osm>

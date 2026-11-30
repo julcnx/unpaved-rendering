@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="osm-cli" upload="true">
+ <node id="4328802723" visible="true" version="4" changeset="180753944" timestamp="2026-04-02T07:51:52Z" user="Rorfyin" uid="23492070" lat="14.0807251" lon="103.2946010" />
+ <node id="5377797775" visible="true" version="3" changeset="170047102" timestamp="2025-08-06T09:42:08Z" user="imiii" uid="21298" lat="14.0677728" lon="103.3439868" />
+ <node id="5377797776" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0676080" lon="103.3416939" />
+ <node id="5377797777" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0676496" lon="103.3412004" />
+ <node id="5377797778" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0678057" lon="103.3404708" />
+ <node id="5377797779" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0687788" lon="103.3381159" />
+ <node id="5377797780" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0688777" lon="103.3339960" />
+ <node id="5377797781" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0689765" lon="103.3328855" />
+ <node id="5377797782" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0696530" lon="103.3267326" />
+ <node id="5377797783" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0701109" lon="103.3235085" />
+ <node id="5377797784" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0711828" lon="103.3193672" />
+ <node id="5377797785" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0722443" lon="103.3165348" />
+ <node id="5377797786" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0728999" lon="103.3145124" />
+ <node id="5377797787" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0730612" lon="103.3134395" />
+ <node id="5377797788" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0736440" lon="103.3108753" />
+ <node id="5377797789" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0739250" lon="103.3086974" />
+ <node id="5377797790" visible="true" version="3" changeset="145391774" timestamp="2023-12-22T03:12:19Z" user="NossobRiver" uid="18953862" lat="14.0741540" lon="103.3066079" />
+ <node id="5377797791" visible="true" version="3" changeset="145391774" timestamp="2023-12-22T03:12:19Z" user="NossobRiver" uid="18953862" lat="14.0743127" lon="103.3057201" />
+ <node id="5377797792" visible="true" version="3" changeset="145391774" timestamp="2023-12-22T03:12:19Z" user="NossobRiver" uid="18953862" lat="14.0750132" lon="103.3034798" />
+ <node id="5377797793" visible="true" version="3" changeset="145391774" timestamp="2023-12-22T03:12:19Z" user="NossobRiver" uid="18953862" lat="14.0768570" lon="103.3001492" />
+ <node id="5377797794" visible="true" version="3" changeset="145391774" timestamp="2023-12-22T03:12:19Z" user="NossobRiver" uid="18953862" lat="14.0769273" lon="103.2999507" />
+ <node id="5377797795" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0772395" lon="103.2966489" />
+ <node id="5377797796" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0773280" lon="103.2963217" />
+ <node id="5377797797" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0783374" lon="103.2942564" />
+ <node id="5377797798" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0784779" lon="103.2940472" />
+ <node id="5377797799" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0785612" lon="103.2939774" />
+ <node id="5377797800" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0787901" lon="103.2939989" />
+ <node id="5377797801" visible="true" version="2" changeset="139519752" timestamp="2023-08-06T15:04:28Z" user="ratrun" uid="474183" lat="14.0793625" lon="103.2941491" />
+ <node id="13051880778" visible="true" version="1" changeset="170047102" timestamp="2025-08-06T09:42:08Z" user="imiii" uid="21298" lat="14.0676120" lon="103.3417482" />
+ <node id="13051880789" visible="true" version="1" changeset="170047102" timestamp="2025-08-06T09:42:08Z" user="imiii" uid="21298" lat="14.0676923" lon="103.3428445" />
+ <node id="13700720149" visible="true" version="1" changeset="180753944" timestamp="2026-04-02T07:51:52Z" user="Rorfyin" uid="23492070" lat="14.0811506" lon="103.2947104" />
+ <way id="434958969" visible="true" version="11" changeset="180770784" timestamp="2026-04-02T14:19:42Z" user="LakePeipus" uid="16853698" action="modify">
+  <nd ref="5377797775" />
+  <nd ref="13051880789" />
+  <nd ref="13051880778" />
+  <nd ref="5377797776" />
+  <nd ref="5377797777" />
+  <nd ref="5377797778" />
+  <nd ref="5377797779" />
+  <nd ref="5377797780" />
+  <nd ref="5377797781" />
+  <nd ref="5377797782" />
+  <nd ref="5377797783" />
+  <nd ref="5377797784" />
+  <nd ref="5377797785" />
+  <nd ref="5377797786" />
+  <nd ref="5377797787" />
+  <nd ref="5377797788" />
+  <nd ref="5377797789" />
+  <nd ref="5377797790" />
+  <nd ref="5377797791" />
+  <nd ref="5377797792" />
+  <nd ref="5377797793" />
+  <nd ref="5377797794" />
+  <nd ref="5377797795" />
+  <nd ref="5377797796" />
+  <nd ref="5377797797" />
+  <nd ref="5377797798" />
+  <nd ref="5377797799" />
+  <nd ref="5377797800" />
+  <nd ref="5377797801" />
+  <nd ref="4328802723" />
+  <nd ref="13700720149" />
+  <tag k="colour" v="#ff0000" />
+  <tag k="highway" v="tertiary" />
+  <tag k="surface" v="chipseal" />
+ </way>
+</osm>
