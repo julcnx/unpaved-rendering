@@ -25,6 +25,12 @@ The proposal is called Mind the Surface. The idea: keep each road's colour and a
 
 The full proposal, with the data, mockups and live demo: https://julcnx.github.io/unpaved-rendering
 
+## Prepared reply: "DMD2 does it"
+
+DMD2 left out of the post (2026-12-01): in the planner today the C48 is solid, and the dashes seen on 2026-11-09 are gone everywhere (paid or removed, asked in their group, see [research/outreach/issues/11-dmd2.md](../../research/outreach/issues/11-dmd2.md)). If someone comments that DMD2 shows it:
+
+Good point, DMD2 is one of the few that marked gravel with dashes, and it's the kind of thing I'm asking other apps for. But on this road the DMD2 planner shows one solid line too, at least for me today, and a few weeks ago I saw the dashes on other roads. Has it changed, or is it in the paid version now? DMD2 users, what do you see at -18.12805, 21.64435?
+
 ## Photos
 
 All at the same spot, the C48 near Bagani (-18.12805, 21.64435; [transitions.md](../../research/examples/transitions.md)). Namutoni dropped (2026-12-01): motorcycles are not allowed in Etosha. The asphalt end is still there on Google satellite (2026, checked by Julien). Check before posting: the C48 runs through the Mahango area of Bwabwata NP; transit to Mohembo should be open to motorcycles, not verified. Upload in this order. Rendered by `sh scripts/fb-hu-apps.sh` (the screenshot commands are in the script).
