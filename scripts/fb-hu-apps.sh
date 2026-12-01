@@ -52,9 +52,9 @@ magick \( "$tmp/t1.png" "$tmp/t2.png" +append \) \( "$tmp/t3.png" "$tmp/t4.png" 
 demo=$shots/c48-demo-z15-portrait
 lbl() { echo "drawtext=fontfile=$font:text='$1':fontsize=44:fontcolor=0x222222:box=1:boxcolor=white@0.92:boxborderw=14:x=(w-tw)/2:y=36"; }
 ease() { echo "(0.5-0.5*cos(PI*(T-$1)/($2-$1)))"; }
-# Today 0.4 s, wipe to Proposed by 1.9 s, hold to 4.4 s, wipe back by 5.9 s, hold to 6.2 s (loop).
+# Today 0.4 s, wipe to Proposed by 1.9 s, hold to 4.4 s, wipe back by 5.9 s, then loop: no end hold, so every cycle pauses 0.4 s on Today, as the first.
 pp="if(lt(T,0.4),1,if(lt(T,1.9),1-$(ease 0.4 1.9),if(lt(T,4.4),0,if(lt(T,5.9),$(ease 4.4 5.9),1))))"
-ffmpeg -y -loglevel error -loop 1 -t 6.2 -framerate 15 -i "$demo/today.png" -loop 1 -t 6.2 -framerate 15 -i "$demo/proposed.png" \
+ffmpeg -y -loglevel error -loop 1 -t 5.9 -framerate 15 -i "$demo/today.png" -loop 1 -t 5.9 -framerate 15 -i "$demo/proposed.png" \
   -filter_complex "[0:v]scale=864:1080:flags=lanczos,$(lbl Today),format=gbrp[a];[1:v]scale=864:1080:flags=lanczos,$(lbl Proposed),format=gbrp[b];[a][b]blend=all_expr='if(lt(abs(X-W*$pp),3),255,if(lt(X,W*$pp),A,B))',fps=15,split[x][y];[x]palettegen=max_colors=128[pal];[y][pal]paletteuse=dither=bayer:bayer_scale=4" \
   -loop 0 "$out/hu-3-slider.gif"
 
