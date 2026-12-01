@@ -1,38 +1,34 @@
 # Facebook post (Horizons Unlimited group)
 
-Draft, 2026-11-28. To post Tuesday evening (2026-12-01), two days after the wall post ([post.md](post.md)). Post fresh, not shared from the wall. Same five images as the wall post, same order; captions below. Check the group rules on links first.
+Draft, 2026-12-01, rewritten from the wall post ([post.md](post.md)) for a global overland audience. Post fresh, not shared from the wall. Facebook ranks posts with both images and a link lower, so **no link in the post**: put it in the first comment, right after posting.
+
+Famous roads checked first (Pamir Highway, Carretera Austral, Dempster, Ruta 40, Road of Bones): the data supports none of them. Tajikistan and Russia are not in the stats, Canada is on hold, and Chile and Argentina only have country totals, no per-road figures or app screenshots. So the Gabon and Namibia figures stay.
 
 ## Text
 
-**Ever planned a route on a nice solid line and ended up on gravel?**
+**Update on Map Myth #1: the proposal is ready.**
 
-Whether you follow the app on the bars or plan at home and ride a GPX, it's the same problem: most map apps draw dirt and gravel exactly like tarmac.
+Two weeks ago I posted about the Pai to Wiang Haeng route in northern Thailand, where map apps draw dirt and gravel as a confident solid line. Thanks for all the comments and stories, many of them went straight into the work.
 
-And it's not bad data. OpenStreetMap mappers have tagged the surface, the apps just don't show it. Unpaved, at least:
-🇧🇴 Bolivia: 58% of primary roads
-🇳🇦 Namibia: 95% of secondary roads
-🇰🇬 Kyrgyzstan: a third of primary roads
-🇲🇳 Mongolia: 61% of secondary roads
-🇮🇸 Iceland: 65% of secondary roads
-🇦🇺 Australia: 45% of tertiary roads
-Across 54 countries, at least a quarter of all road length.
+Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 87% of primary roads in Gabon and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
-I'm a regular contributor to OpenStreetMap and the open map tools built on it, so I wrote a proposal: Mind the Surface. Roads keep their usual colour, so you still see which one is the main road, and the unpaved stretches get a simple pattern like dashes. You'd see the gravel while planning, before you commit to the route. I'm now taking it to app makers one by one.
+The photos show one spot: the C38 at Namutoni, by Etosha in Namibia. Tarmac, then gravel. Komoot draws both sides as the same orange line.
 
-Two questions:
-👉 Which app do you plan or ride with, and does it show you the gravel?
-👉 Know someone who builds a map or navigation app? Please send this their way.
+The proposal is called Mind the Surface. The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
 
-https://julcnx.github.io/unpaved-rendering
+👉 Where has the map lied to you? Share the road, and the spot where the tarmac ran out if you remember it.
+👉 Know someone who works on a map or navigation app? Please pass the proposal on. Link in the first comment.
 
-Follow me for more on this and other map topics.
+## First comment
 
-## Photo captions
+The full proposal, with the data, mockups and live demo: https://julcnx.github.io/unpaved-rendering
 
-1. `1-photos.png`: Main roads, all of them unpaved. Most map apps draw every one as smooth tarmac. Photos: Mapillary contributors (names on the image), CC BY-SA 4.0.
-2. `2-slider.gif`: Same map, same colours. The dashed edge just tells you where the tarmac ends. Namutoni, Namibia. © OpenStreetMap contributors.
-3. `3-apps.png`: One road in Namibia in six apps. Some show the gravel, some don't, some lose the road class. © OpenStreetMap contributors.
-4. `4-table.png`: Share of each road class tagged unpaved. Namibia 95% of secondary roads, Bolivia 73%. And these are minimums. Source: OpenStreetMap, November 2026.
-5. `5-styles.png`: The five styles I tested, on each road colour.
+## Photos
 
-Figures: research/stats/report.md (all km, untagged counted as paved, so minimums), November 2026.
+Same spot in all three, so they read as one story. Upload in this order.
+
+1. [research/examples/images/sheets/transitions/11.jpg](../../research/examples/images/sheets/transitions/11.jpg): the C38 on the ground, asphalt then gravel. Crop off the "11 C38 paved/unpaved" labels before posting. Caption: "C38 at Namutoni, Namibia: where the tarmac ends. Photos: Mapillary contributors, CC BY-SA 4.0." (Mapillary images [paved side](https://www.mapillary.com/app/?pKey=319565122947004) and [gravel side](https://www.mapillary.com/app/?pKey=684848622263848): add the uploader's name from there.)
+2. [research/examples/screenshots/namibia/komoot.png](../../research/examples/screenshots/namibia/komoot.png): the same junction in Komoot, the C38 one solid orange line on both sides. Caption: "The same spot in Komoot. Can you tell which side is gravel? © OpenStreetMap contributors, Komoot."
+3. [2-slider.gif](2-slider.gif): the Today/Proposed wipe, also at Namutoni. Caption: "Same map, same colours. The dashed edge just tells you where the tarmac ends. © OpenStreetMap contributors."
+
+Figures: [research/stats/report.md](../../research/stats/report.md) (all km, untagged counted as paved, so minimums), November 2026. Spot: [screenshot-locations.md](../../research/examples/screenshot-locations.md#1-africa-namibia-c38-near-etosha-asphalt-to-gravel).
