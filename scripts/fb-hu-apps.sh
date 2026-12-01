@@ -1,7 +1,7 @@
 #!/bin/sh
 # HU Facebook post images, portrait 1080x1350 (4:5) for phones. Five images:
 # 1. the C48 near Bagani, Namibia (-18.12805, 21.64435): Mapillary frame where the asphalt ends (tallguy, 2017, CC BY-SA 4.0);
-# 2. the same spot in six apps, 2x3 grid, same scale (about 4.7 m/px), the asphalt end circled;
+# 2. the same spot in six apps, 2x3 grid, same scale (about 4.7 m/px, shown 2x), the asphalt end circled;
 # 3. Today/Proposed slider at the same spot and scale (GIF, 864x1080);
 # 4. main roads tagged unpaved in 12 countries (1-photos.png from scripts/fb-images.mjs, fitted to 4:5);
 # 5. share of each road class unpaved (4-table.png from scripts/fb-images.mjs, padded to 4:5 with a title).
@@ -27,13 +27,15 @@ rm -f "$out"/hu-*
 # 1. Photo
 magick research/examples/images/mapillary/466546434445970.jpg -crop 880x1100+466+400 +repage -resize 1080x1350 -quality 90 "$out/hu-1-c48.jpg"
 
-# 2. Apps grid: each tile is a 1080x900 cut of a 1080x1270 shot around the point (x, y), halved to 540x450.
+# 2. Apps grid: each tile is a 540x450 cut of a 1080x1270 shot around the point (x, y), at full resolution
+# (a 2x zoom on the shot, so the road lines stay thick enough to see on a phone).
 magick $shots/c48/organic-maps-phone-1km.png -crop 1170x1376+0+760 +repage -resize 1080x1270! "$tmp/organic.png"
 tile() { # n, image, label, point x, point y
-  y0=$(($5 - 450)); [ $y0 -lt 0 ] && y0=0; [ $y0 -gt 370 ] && y0=370
-  cx=$(($4 / 2)); cy=$((($5 - y0) / 2))
-  magick "$2" -crop 1080x900+0+$y0 +repage -resize 540x450 \
-    -fill none -stroke '#222' -strokewidth 4 -draw "circle $cx,$cy $cx,$(($cy - 22))" \
+  x0=$(($4 - 270)); [ $x0 -lt 0 ] && x0=0; [ $x0 -gt 540 ] && x0=540
+  y0=$(($5 - 225)); [ $y0 -lt 0 ] && y0=0; [ $y0 -gt 820 ] && y0=820
+  cx=$(($4 - x0)); cy=$(($5 - y0))
+  magick "$2" -crop 540x450+$x0+$y0 +repage \
+    -fill none -stroke '#222' -strokewidth 5 -draw "circle $cx,$cy $cx,$(($cy - 32))" \
     -stroke none -fill 'rgba(255,255,255,0.92)' -draw 'roundrectangle 12,12 250,58 8,8' \
     -font "$font" -pointsize 28 -fill '#222' -annotate +24+46 "$3" \
     -shave 2x2 -bordercolor white -border 2 "$tmp/t$1.png"
