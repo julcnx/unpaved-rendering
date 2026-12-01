@@ -1,5 +1,6 @@
 // Americana unpaved dashes on white roads: live style vs other dash colours, for the request in research/outreach/issues/10-americana.md.
-// Usage: node scripts/americana-dash.mjs [--name karon] [--center 7.85262/98.29573] [--colors "hsl(35, 40%, 65%)|hsl(0, 0%, 60%)"]
+// Usage: node scripts/americana-dash.mjs [--name karon] [--center 7.85262/98.29573] [--colors "hsl(35, 40%, 65%)|hsl(0, 0%, 60%)"] [--zooms 15,16] [--labels "a|b"]
+//   A colour may also be a style expression in JSON (e.g. a zoom step); --labels then names the columns.
 //   → research/examples/screenshots/americana-dash/<name>-<variant>-z{15,16}.png and <name>-grid.png
 //   (close-ups, one column per colour, one row per zoom). Colours are swapped in the page (live style, live tiles).
 import puppeteer from 'puppeteer-core';
@@ -15,7 +16,8 @@ const name = arg('name', 'karon'); // default: Karon, Phuket, way 136704357, res
 const center = arg('center', '7.85262/98.29573');
 const OLD = 'hsl(0, 0%, 80%)';
 const colors = [OLD, ...arg('colors', 'hsl(35, 40%, 65%)').split('|')];
-const zooms = [15, 16];
+const zooms = arg('zooms', '15,16').split(',').map(Number);
+const labels = [OLD, ...arg('labels', '').split('|')].map((l, i) => l || colors[i]);
 const W = 600, H = 400, shots = {};
 
 const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
@@ -30,7 +32,7 @@ for (const z of zooms) {
       const map = window.map;
       for (const l of map.getStyle().layers) if (l.id.startsWith('road_surface_')) {
         window.orig ??= {}; window.orig[l.id] ??= JSON.stringify(map.getPaintProperty(l.id, 'line-color'));
-        map.setPaintProperty(l.id, 'line-color', JSON.parse(window.orig[l.id].replaceAll(JSON.stringify(OLD), JSON.stringify(color))));
+        map.setPaintProperty(l.id, 'line-color', JSON.parse(window.orig[l.id].replaceAll(JSON.stringify(OLD), color.startsWith('[') ? color : JSON.stringify(color))));
       }
       await new Promise(r => { map.triggerRepaint(); map.once('idle', r); });
       await new Promise(r => setTimeout(r, 1500));
@@ -48,7 +50,7 @@ const grid = await browser.newPage();
 await grid.setViewport({ width: colors.length * (W + 10) + 10, height: 100, deviceScaleFactor: 2 });
 await grid.setContent(`<style>body{margin:0;padding:10px;display:grid;grid-template-columns:repeat(${colors.length},${W}px);gap:10px;font:14px system-ui;background:#fff}
 figure{margin:0}div{width:${W}px;height:${H}px;border:1px solid #ccc}figcaption{padding:4px 0}</style>
-${zooms.map(z => colors.map((c, i) => cell(`${i}-${z}`, `${i ? 'Proposed' : 'Today'}, z${z}: ${c}`)).join('')).join('')}`);
+${zooms.map(z => colors.map((c, i) => cell(`${i}-${z}`, `${i ? 'Proposed' : 'Today'}, z${z}: ${labels[i]}`)).join('')).join('')}`);
 await new Promise(r => setTimeout(r, 500));
 const gridFile = path.join(out, `${name}-grid.png`);
 await grid.screenshot({ path: gridFile, fullPage: true });
