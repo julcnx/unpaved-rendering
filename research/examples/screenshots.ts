@@ -58,12 +58,14 @@ const APPS: Record<string, App> = {
   americana: { url: (la, lo) => `https://americanamap.org/#map=${ZOOM}/${la}/${lo}`, wait: 20000 },
   komoot: { url: (la, lo) => `https://www.komoot.com/plan/@${la},${lo},${ZOOM}z` },
   'mapy-com': { url: (la, lo) => `https://mapy.com/en/zakladni?x=${lo}&y=${la}&z=${ZOOM}` },
+  // Google draws its own data, not OSM: for comparison only (HU post, 2026-12-01).
+  'google-maps': { url: (la, lo) => `https://www.google.com/maps/@${la},${lo},${ZOOM}z?hl=en` },
   'gaia-gps': { url: (la, lo) => `https://www.gaiagps.com/map/?loc=${ZOOM}/${lo}/${la}`, click: ['Skip'] },
   'osmand-web': { url: (la, lo) => `https://osmand.net/map/?#${ZOOM}/${la}/${lo}` },
   locus: { url: (la, lo) => `https://web.locusmap.app/en/plan?lat=${la}&lng=${lo}&z=${ZOOM}&map=hikeBike` },
   strava: { url: (la, lo) => `https://www.strava.com/maps?sport=All&style=standard&terrain=false&labels=true&poi=true&cPhotos=true&3d=false#${ZOOM}/${la}/${lo}` },
   // The URL has no zoom: the map opens far out, so zoom in with the mouse wheel on the centre (the point).
-  kurviger: { url: (la, lo) => `https://kurviger.com/en/plan?point=${la}%2C${lo}`, click: ['No, thanks'], zoomIn: 7 },
+  kurviger: { url: (la, lo) => `https://kurviger.com/en/plan?point=${la}%2C${lo}`, click: ['No, thanks'], zoomIn: Number(process.env.KURVIGER_ZOOM_IN ?? 7) },
   // The preview page ignores the URL position, but its Leaflet map is a global.
   'thunderforest-outdoors': { url: () => 'https://www.thunderforest.com/maps/outdoors/preview/',
     go: (page, la, lo) => page.evaluate((a: number, o: number, z: number) => (window as any).map.setView([a, o], z), la, lo, ZOOM) },
@@ -178,7 +180,7 @@ for (const spot of spots.length ? spots : ['namibia', 'bolivia']) {
           return r ? { x: r.x + r.width / 2, y: r.y + r.height } : null;
         });
         await page.mouse.move(at?.x ?? VIEW.width / 2, at?.y ?? VIEW.height / 2);
-        for (let i = 0; i < app.zoomIn; i++) { await page.mouse.wheel({ deltaY: -400 }); await sleep(600); }
+        for (let i = 0; i < app.zoomIn; i++) { await page.mouse.wheel({ deltaY: -400 * Math.min(1, app.zoomIn - i) }); await sleep(600); }
       }
       if (app.css) await page.addStyleTag({ content: app.css });
       console.error(`  map element: ${await isolateMap(page)}`);
