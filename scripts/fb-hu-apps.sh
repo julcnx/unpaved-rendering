@@ -35,3 +35,15 @@ app 5-osmand "$p/osmand-desktop-default.png" 'OsmAnd' 540 635 r
 app 6-organic "$organic" 'Organic Maps' 830 530 l
 rm "$organic"
 ls "$out"/hu-*
+
+# 7. Today/Proposed slider at the same spot, from the demo (terrain background, style 4 "dashed casing", z15 = same
+# area as the app shots; frames by: node scripts/shots.mjs --spots c48 --styles none,dashed-casing --bgs terrain
+# --zooms 15 --portrait --attribution, with the demo served on :8765). Same wipe as scripts/fb-images.mjs.
+demo=$shots/c48-demo-z15-portrait
+lbl() { echo "drawtext=fontfile=$font:text='$1':fontsize=44:fontcolor=0x222222:box=1:boxcolor=white@0.92:boxborderw=14:x=(w-tw)/2:y=36"; }
+ease() { echo "(0.5-0.5*cos(PI*(T-$1)/($2-$1)))"; }
+pp="if(lt(T,1.2),1,if(lt(T,2.7),1-$(ease 1.2 2.7),if(lt(T,5.2),0,if(lt(T,6.7),$(ease 5.2 6.7),1))))"
+ffmpeg -y -loglevel error -loop 1 -t 7 -framerate 15 -i "$demo/today.png" -loop 1 -t 7 -framerate 15 -i "$demo/proposed.png" \
+  -filter_complex "[0:v]scale=864:1080:flags=lanczos,$(lbl Today),format=gbrp[a];[1:v]scale=864:1080:flags=lanczos,$(lbl Proposed),format=gbrp[b];[a][b]blend=all_expr='if(lt(abs(X-W*$pp),3),255,if(lt(X,W*$pp),A,B))',fps=15,split[x][y];[x]palettegen=max_colors=128[pal];[y][pal]paletteuse=dither=bayer:bayer_scale=4" \
+  -loop 0 "$out/hu-7-slider.gif"
+echo "$out/hu-7-slider.gif"

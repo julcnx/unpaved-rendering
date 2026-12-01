@@ -41,7 +41,7 @@ All at the same spot, the C48 near Bagani (-18.12805, 21.64435; [transitions.md]
 4. [hu-4-locus.png](hu-4-locus.png): Locus Map (LoMaps web map). Caption: "Locus Map: same again. © OpenStreetMap contributors."
 5. [hu-5-osmand.png](hu-5-osmand.png): OsmAnd, default map (surface overlay off, as it ships). Caption: "OsmAnd: same again. © OpenStreetMap contributors."
 6. [hu-6-organic.png](hu-6-organic.png): Organic Maps on Julien's iPhone (2026-12-01), slightly closer zoom than the others. Caption: "Organic Maps: same again. © OpenStreetMap contributors."
-7. [2-slider.gif](2-slider.gif): the Today/Proposed wipe (made at Namutoni, place not named). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
+7. [hu-7-slider.gif](hu-7-slider.gif): Today/Proposed wipe at the same C48 spot and scale (demo, style 4 dashed casing). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
 
 Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 6.
 
