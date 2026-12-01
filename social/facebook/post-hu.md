@@ -4,7 +4,7 @@ Draft, 2026-12-01, rewritten from the wall post ([post.md](post.md)) for a globa
 
 Famous roads checked first (Pamir Highway, Carretera Austral, Dempster, Ruta 40, Road of Bones): the data supports none of them. Tajikistan and Russia are not in the stats, Canada is on hold, and Chile and Argentina only have country totals, no per-road figures or app screenshots. Country figures instead, one per continent (Julien, 2026-12-01: not two from the same continent): Bolivia, Mongolia, Namibia ([key-numbers.md](../../research/stats/key-numbers.md)).
 
-Apps named: the ones HU riders use, per Julien (2026-12-01): Gaia GPS, Locus Map, Maps.me, OsmAnd. Results in [A-providers.md](../../research/A-providers.md): Gaia Topo no split (app and web); Locus no split on the LoMaps web map, in the app it depends on the theme (Voluntary shows surfaces); Maps.me no split (phone, 2026-11-09); OsmAnd no split on the default map, surface overlay off by default. Google Maps left out: it draws its own data, not checked, and this proposal cannot change it.
+Apps named: the ones HU riders use, per Julien (2026-12-01): Gaia GPS, Locus Map, Maps.me, OsmAnd. Results in [A-providers.md](../../research/A-providers.md): Gaia Topo no split (app and web); Locus no split on the LoMaps web map, in the app it depends on the theme (Voluntary shows surfaces); Maps.me no split (phone, 2026-11-09); OsmAnd no split on the default map, surface overlay off by default. Google Maps added as image 2 (Julien, 2026-12-01): it draws its own data and the proposal cannot change it, but it is the app most readers use; same line both sides at the C48. Kurviger shot taken (same line), left out. Calimoto: [planner](https://calimoto.com/en/motorcycle-trip-planner) for a manual check. Figures kept: Bolivia, Mongolia, Namibia (Julien).
 
 ## Text
 
@@ -14,7 +14,7 @@ It started on the Pai to Wiang Haeng route in northern Thailand, where map apps 
 
 Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
-The photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Gaia GPS, Locus Map and OsmAnd draw it all as the same orange line, and Maps.me doesn't show the difference either.
+The photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map and OsmAnd draw it all as one solid line, and Maps.me doesn't show the difference either.
 
 The proposal is called Mind the Surface. The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
 
@@ -30,11 +30,12 @@ The full proposal, with the data, mockups and live demo: https://julcnx.github.i
 All at the same spot, the C48 near Bagani (-18.12805, 21.64435; [transitions.md](../../research/examples/transitions.md)). Namutoni dropped (2026-12-01): motorcycles are not allowed in Etosha. The asphalt end is still there on Google satellite (2026, checked by Julien). Check before posting: the C48 runs through the Mahango area of Bwabwata NP; transit to Mohembo should be open to motorcycles, not verified. Upload in this order. Rendered by `sh scripts/fb-hu-apps.sh` (the screenshot commands are in the script).
 
 1. [hu-1-c48.jpg](hu-1-c48.jpg): one frame where the asphalt ends and the gravel starts, car roof and bonnet cropped off. Caption: "C48 near Bagani, Namibia: the asphalt ends here, 19 km of gravel ahead. Photo: tallguy, Mapillary, 2017, CC BY-SA 4.0." ([Mapillary 466546434445970](https://www.mapillary.com/app/?pKey=466546434445970))
-2. [hu-2-gaia.png](hu-2-gaia.png): Gaia GPS (Gaia Topo). Caption: "The same spot in Gaia GPS. The asphalt ends in the circle. Can you see it? © OpenStreetMap contributors."
-3. [hu-3-locus.png](hu-3-locus.png): Locus Map (LoMaps web map). Caption: "Locus Map: same line both sides. © OpenStreetMap contributors."
-4. [hu-4-osmand.png](hu-4-osmand.png): OsmAnd, default map (surface overlay off, as it ships). Caption: "OsmAnd: same again. © OpenStreetMap contributors."
-5. [2-slider.gif](2-slider.gif): the Today/Proposed wipe (made at Namutoni, place not named). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
+2. [hu-2-google.png](hu-2-google.png): Google Maps (own map data, not OSM). Caption: "The same spot in Google Maps. The asphalt ends in the circle. Can you see it?"
+3. [hu-3-gaia.png](hu-3-gaia.png): Gaia GPS (Gaia Topo). Caption: "Gaia GPS: same line both sides. © OpenStreetMap contributors."
+4. [hu-4-locus.png](hu-4-locus.png): Locus Map (LoMaps web map). Caption: "Locus Map: same again. © OpenStreetMap contributors."
+5. [hu-5-osmand.png](hu-5-osmand.png): OsmAnd, default map (surface overlay off, as it ships). Caption: "OsmAnd: same again. © OpenStreetMap contributors."
+6. [2-slider.gif](2-slider.gif): the Today/Proposed wipe (made at Namutoni, place not named). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
 
-Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 4.
+Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 5.
 
 Figures: [research/stats/report.md](../../research/stats/report.md) (all km, untagged counted as paved, so minimums), November 2026.
