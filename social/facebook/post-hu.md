@@ -14,7 +14,7 @@ It started on the Pai to Wiang Haeng route in northern Thailand, where map apps 
 
 Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
-The photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map and OsmAnd draw it all as one solid line, and Maps.me doesn't show the difference either.
+The photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map, OsmAnd and Organic Maps draw it all as one solid line, and Maps.me doesn't show the difference either.
 
 The proposal is called Mind the Surface. The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
 
@@ -34,8 +34,11 @@ All at the same spot, the C48 near Bagani (-18.12805, 21.64435; [transitions.md]
 3. [hu-3-gaia.png](hu-3-gaia.png): Gaia GPS (Gaia Topo). Caption: "Gaia GPS: same line both sides. © OpenStreetMap contributors."
 4. [hu-4-locus.png](hu-4-locus.png): Locus Map (LoMaps web map). Caption: "Locus Map: same again. © OpenStreetMap contributors."
 5. [hu-5-osmand.png](hu-5-osmand.png): OsmAnd, default map (surface overlay off, as it ships). Caption: "OsmAnd: same again. © OpenStreetMap contributors."
-6. [2-slider.gif](2-slider.gif): the Today/Proposed wipe (made at Namutoni, place not named). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
+6. [hu-6-organic.png](hu-6-organic.png): Organic Maps on Julien's iPhone (2026-12-01), slightly closer zoom than the others. Caption: "Organic Maps: same again. © OpenStreetMap contributors."
+7. [2-slider.gif](2-slider.gif): the Today/Proposed wipe (made at Namutoni, place not named). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
 
-Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 5.
+Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 6.
+
+All images portrait 1080x1350 (4:5) for phones, rendered by `sh scripts/fb-hu-apps.sh`.
 
 Figures: [research/stats/report.md](../../research/stats/report.md) (all km, untagged counted as paved, so minimums), November 2026.
