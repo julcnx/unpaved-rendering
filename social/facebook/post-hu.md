@@ -14,7 +14,7 @@ It started on the Pai to Wiang Haeng route in northern Thailand, where map apps 
 
 Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
-The photos show one spot: the C38 at Namutoni, by Etosha in Namibia. Tarmac, then gravel. Gaia GPS, Locus Map and OsmAnd draw both sides as the same orange line, and Maps.me doesn't show the difference either.
+The photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Gaia GPS, Locus Map and OsmAnd draw it all as the same orange line, and Maps.me doesn't show the difference either.
 
 The proposal is called Mind the Surface. The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
 
@@ -27,14 +27,14 @@ The full proposal, with the data, mockups and live demo: https://julcnx.github.i
 
 ## Photos
 
-All at the same spot, so they read as one story. Upload in this order. Rendered by `sh scripts/fb-hu-apps.sh` (app screenshots from 2026-11-09).
+All at the same spot, the C48 near Bagani (-18.12805, 21.64435; [transitions.md](../../research/examples/transitions.md)). Namutoni dropped (2026-12-01): motorcycles are not allowed in Etosha. The asphalt end is still there on Google satellite (2026, checked by Julien). Check before posting: the C48 runs through the Mahango area of Bwabwata NP; transit to Mohembo should be open to motorcycles, not verified. Upload in this order. Rendered by `sh scripts/fb-hu-apps.sh` (the screenshot commands are in the script).
 
-1. [hu-1-ground.jpg](hu-1-ground.jpg): the C38 on the ground, asphalt then gravel (Mapillary pair, labels cropped). Caption: "C38 at Namutoni, Namibia: where the tarmac ends. Photos: Mapillary contributors, CC BY-SA 4.0." (Mapillary images [paved side](https://www.mapillary.com/app/?pKey=319565122947004) and [gravel side](https://www.mapillary.com/app/?pKey=684848622263848): add the uploader's name from there.)
-2. [hu-2-gaia.png](hu-2-gaia.png): Gaia GPS (Gaia Topo). Caption: "The same spot in Gaia GPS. Can you tell which side is gravel? © OpenStreetMap contributors."
+1. [hu-1-c48.jpg](hu-1-c48.jpg): one frame where the asphalt ends and the gravel starts, car roof and bonnet cropped off. Caption: "C48 near Bagani, Namibia: the asphalt ends here, 19 km of gravel ahead. Photo: tallguy, Mapillary, 2017, CC BY-SA 4.0." ([Mapillary 466546434445970](https://www.mapillary.com/app/?pKey=466546434445970))
+2. [hu-2-gaia.png](hu-2-gaia.png): Gaia GPS (Gaia Topo). Caption: "The same spot in Gaia GPS. The asphalt ends in the circle. Can you see it? © OpenStreetMap contributors."
 3. [hu-3-locus.png](hu-3-locus.png): Locus Map (LoMaps web map). Caption: "Locus Map: same line both sides. © OpenStreetMap contributors."
 4. [hu-4-osmand.png](hu-4-osmand.png): OsmAnd, default map (surface overlay off, as it ships). Caption: "OsmAnd: same again. © OpenStreetMap contributors."
-5. [2-slider.gif](2-slider.gif): the Today/Proposed wipe, also at Namutoni. Caption: "Same map, same colours. The dashed edge just tells you where the tarmac ends. © OpenStreetMap contributors."
+5. [2-slider.gif](2-slider.gif): the Today/Proposed wipe (made at Namutoni, place not named). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
 
-Optional: a Maps.me phone screenshot at the same point (`geo:-18.81068,16.9415?z=15`) after image 4; no Maps.me shot of this spot exists yet.
+Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 4.
 
-Figures: [research/stats/report.md](../../research/stats/report.md) (all km, untagged counted as paved, so minimums), November 2026. Spot: [screenshot-locations.md](../../research/examples/screenshot-locations.md#1-africa-namibia-c38-near-etosha-asphalt-to-gravel).
+Figures: [research/stats/report.md](../../research/stats/report.md) (all km, untagged counted as paved, so minimums), November 2026.
