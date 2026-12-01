@@ -2,7 +2,7 @@
 
 Draft, 2026-12-01, rewritten from the wall post ([post.md](post.md)) for a global overland audience. Post fresh, not shared from the wall. Facebook ranks posts with both images and a link lower, so **no link in the post**: put it in the first comment, right after posting.
 
-Famous roads checked first (Pamir Highway, Carretera Austral, Dempster, Ruta 40, Road of Bones): the data supports none of them. Tajikistan and Russia are not in the stats, Canada is on hold, and Chile and Argentina only have country totals, no per-road figures or app screenshots. So the Gabon and Namibia figures stay.
+Famous roads checked first (Pamir Highway, Carretera Austral, Dempster, Ruta 40, Road of Bones): the data supports none of them. Tajikistan and Russia are not in the stats, Canada is on hold, and Chile and Argentina only have country totals, no per-road figures or app screenshots. Country figures instead, one per continent (Julien, 2026-12-01: not two from the same continent): Bolivia, Mongolia, Namibia ([key-numbers.md](../../research/stats/key-numbers.md)).
 
 Apps named: the ones HU riders use, per Julien (2026-12-01): Gaia GPS, Locus Map, Maps.me, OsmAnd. Results in [A-providers.md](../../research/A-providers.md): Gaia Topo no split (app and web); Locus no split on the LoMaps web map, in the app it depends on the theme (Voluntary shows surfaces); Maps.me no split (phone, 2026-11-09); OsmAnd no split on the default map, surface overlay off by default. Google Maps left out: it draws its own data, not checked, and this proposal cannot change it.
 
@@ -12,7 +12,7 @@ Apps named: the ones HU riders use, per Julien (2026-12-01): Gaia GPS, Locus Map
 
 It started on the Pai to Wiang Haeng route in northern Thailand, where map apps draw dirt and gravel as a confident solid line.
 
-Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 87% of primary roads in Gabon and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
+Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
 The photos show one spot: the C38 at Namutoni, by Etosha in Namibia. Tarmac, then gravel. Gaia GPS, Locus Map and OsmAnd draw both sides as the same orange line, and Maps.me doesn't show the difference either.
 
