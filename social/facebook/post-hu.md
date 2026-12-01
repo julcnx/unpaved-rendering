@@ -6,9 +6,9 @@ Famous roads checked first (Pamir Highway, Carretera Austral, Dempster, Ruta 40,
 
 ## Text
 
-**Update on Map Myth #1: the proposal is ready.**
+**Map myth: a solid line means tarmac. My proposal to fix it is ready.**
 
-Two weeks ago I posted about the Pai to Wiang Haeng route in northern Thailand, where map apps draw dirt and gravel as a confident solid line. Thanks for all the comments and stories, many of them went straight into the work.
+It started on the Pai to Wiang Haeng route in northern Thailand, where map apps draw dirt and gravel as a confident solid line.
 
 Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 87% of primary roads in Gabon and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
