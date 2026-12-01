@@ -14,7 +14,7 @@ It started on the Pai to Wiang Haeng route in northern Thailand, where map apps 
 
 Turns out it's not a Thai problem. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
 
-The photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map, OsmAnd and Organic Maps draw it all as one solid line, and Maps.me doesn't show the difference either.
+The first photos show one spot: the C48 near Bagani in Namibia, on the way to the Mohembo border with Botswana. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map, OsmAnd, Organic Maps and Kurviger draw it all as one solid line, and Maps.me doesn't show the difference either.
 
 The proposal is called Mind the Surface. The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
 
@@ -35,15 +35,13 @@ Good point, DMD2 is one of the few that marked gravel with dashes, and it's the 
 
 All at the same spot, the C48 near Bagani (-18.12805, 21.64435; [transitions.md](../../research/examples/transitions.md)). Namutoni dropped (2026-12-01): motorcycles are not allowed in Etosha. The asphalt end is still there on Google satellite (2026, checked by Julien). Check before posting: the C48 runs through the Mahango area of Bwabwata NP; transit to Mohembo should be open to motorcycles, not verified. Upload in this order. Rendered by `sh scripts/fb-hu-apps.sh` (the screenshot commands are in the script).
 
-1. [hu-1-c48.jpg](hu-1-c48.jpg): one frame where the asphalt ends and the gravel starts, car roof and bonnet cropped off. Caption: "C48 near Bagani, Namibia: the asphalt ends here, 19 km of gravel ahead. Photo: tallguy, Mapillary, 2017, CC BY-SA 4.0." ([Mapillary 466546434445970](https://www.mapillary.com/app/?pKey=466546434445970))
-2. [hu-2-google.png](hu-2-google.png): Google Maps (own map data, not OSM). Caption: "The same spot in Google Maps. The asphalt ends in the circle. Can you see it?"
-3. [hu-3-gaia.png](hu-3-gaia.png): Gaia GPS (Gaia Topo). Caption: "Gaia GPS: same line both sides. © OpenStreetMap contributors."
-4. [hu-4-locus.png](hu-4-locus.png): Locus Map (LoMaps web map). Caption: "Locus Map: same again. © OpenStreetMap contributors."
-5. [hu-5-osmand.png](hu-5-osmand.png): OsmAnd, default map (surface overlay off, as it ships). Caption: "OsmAnd: same again. © OpenStreetMap contributors."
-6. [hu-6-organic.png](hu-6-organic.png): Organic Maps on Julien's iPhone (2026-12-01), slightly closer zoom than the others. Caption: "Organic Maps: same again. © OpenStreetMap contributors."
-7. [hu-7-slider.gif](hu-7-slider.gif): Today/Proposed wipe at the same C48 spot and scale (demo, style 4 dashed casing). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
+Five images, so Facebook shows them all in the feed without a "+N" tile: one road, every app, the fix, the world, the numbers.
 
-Optional: a Maps.me phone screenshot at the same point (`geo:-18.12805,21.64435?z=15`) after image 6.
+1. [hu-1-c48.jpg](hu-1-c48.jpg): one frame where the asphalt ends and the gravel starts. Caption: "C48 near Bagani, Namibia: the asphalt ends here, 19 km of gravel ahead. Photo: tallguy, Mapillary, 2017, CC BY-SA 4.0." ([Mapillary 466546434445970](https://www.mapillary.com/app/?pKey=466546434445970))
+2. [hu-2-apps.png](hu-2-apps.png): the same spot in six apps at the same scale, the asphalt end circled: Google Maps (own data), Gaia GPS, Locus Map (LoMaps web), OsmAnd (default map), Organic Maps (Julien's iPhone, slightly closer), Kurviger. Caption: "The same spot in six apps. The asphalt ends in the circle. Can you see it anywhere? Map data © OpenStreetMap contributors (Google: own data)."
+3. [hu-3-slider.gif](hu-3-slider.gif): Today/Proposed wipe at the same spot and scale (demo, style 4 dashed casing). Caption: "The fix: same map, same colours, and a dashed edge where the tarmac ends. © OpenStreetMap contributors."
+4. [hu-4-photos.png](hu-4-photos.png): main roads tagged unpaved in 12 countries. Caption: "It's not just Namibia: main roads tagged unpaved, from Morocco to Kyrgyzstan to Bolivia. Photos: Mapillary contributors (names on the images), CC BY-SA 4.0."
+5. [hu-5-table.png](hu-5-table.png): share of each road class unpaved, 11 countries and Denmark. Caption: "How much of each road class is unpaved. Untagged roads counted as paved, so these are minimums. Source: OpenStreetMap, November 2026."
 
 All images portrait 1080x1350 (4:5) for phones, rendered by `sh scripts/fb-hu-apps.sh`.
 
