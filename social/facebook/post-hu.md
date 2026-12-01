@@ -12,16 +12,16 @@ Apps named: the ones HU riders use, per Julien (2026-12-01): Gaia GPS, Locus Map
 
 It started on the Pai to Wiang Haeng route in northern Thailand, where map apps draw dirt and gravel as a confident solid line.
 
-Turns out it's not only a Thailand problem. I contribute to the OpenStreetMap ecosystem, the free map most of these apps are built on. Across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it. Most apps just don't show it.
+Turns out it's not only a Thailand problem. I contribute to the OpenStreetMap ecosystem, so I checked the data: across 20 million km of roads in 54 countries, at least a quarter of the length is unpaved. That includes 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia and 95% of secondary roads in Namibia. Mappers already tagged it in OpenStreetMap, the free map most apps are built on. Most of them just don't show it.
 
-The first photos show one spot: the C48 near Bagani in Namibia. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map, OsmAnd, Organic Maps and Kurviger draw it all as one solid line, and Maps.me doesn't show the difference either.
+The first three images show one spot: the C48 near Bagani in Namibia. The asphalt ends and 19 km of gravel begin. Google Maps, Gaia GPS, Locus Map, OsmAnd, Organic Maps and Kurviger draw it all as one solid line, and Maps.me doesn't show the difference either.
 
-On a bike that matters. Many unpaved main roads are fine on road tyres, but some, especially the small links between villages, can be in very rough condition. You want to know before you commit to the route.
+On a bike, that matters. Many unpaved main roads are fine on road tyres, but some, especially the small links between villages, can be in very rough condition. You want to know before you commit to the route.
 
-The proposal is called Mind the Surface. The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
+The proposal is called Mind the Surface (link in the first comment). The idea: keep each road's colour and add a simple pattern, like dashes, on the unpaved parts. It comes with data, mockups, a live demo and a review of about 30 apps. I'm now sending it to app makers one by one.
 
 👉 Where has the map lied to you? Share the road, and the spot where the tarmac ran out if you remember it.
-👉 Know someone who works on a map or navigation app? Please pass the proposal on. Link in the first comment.
+👉 Know someone who works on a map or navigation app? Please pass it on.
 
 ## First comment
 
