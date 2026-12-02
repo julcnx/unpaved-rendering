@@ -153,7 +153,7 @@
   <p class="kicker">A proposal for OpenStreetMap-based maps</p>
   <h1>Mind the Surface</h1>
   <p class="sub">A main road is not always paved</p>
-  <p class="byline">By <a href="https://www.openstreetmap.org/user/julcnx">julcnx</a> · Last updated 22 November 2026</p>
+  <p class="byline">By <a href="https://www.openstreetmap.org/user/julcnx">julcnx</a> · Last updated 2 December 2026</p>
 </header>
 
 <!--HERO-->
@@ -304,7 +304,7 @@
 <ul>
 <li><strong>Keep the class colour.</strong> The colour says how important a road is, and readers rely on it to find the main route. The surface is added to it, never shown in its place.</li>
 <li><strong>Add one signal, not a new kind of road.</strong> Unpaved is a property of the road, so it shows as a pattern on the road, not as a different line.</li>
-<li><strong>Readable without a legend.</strong> A broken or grainy line is a common map convention for rougher roads, so the two base levels should read at a glance. In an informal test without a legend, 22 people who don't map (riders and friends) found about four in five unpaved minor roads, but fewer than half of the unpaved main roads: where a highway changes from asphalt to gravel, most did not notice. Almost no paved road was taken for unpaved. No style clearly beat the others. So every style now gives main roads a stronger mark, as in the pictures here. It should be easier to notice, but it has not been tested with readers.</li>
+<li><strong>Readable without a legend.</strong> A broken or grainy line is a common map convention for rougher roads, so the two base levels should read at a glance. That holds for road maps, not for all maps: North American topographic maps use a dashed fill for primary and secondary highways, the roads most likely to be paved. A map should follow one family of maps throughout. In an informal test without a legend, 22 people who don't map (riders and friends) found about four in five unpaved minor roads, but fewer than half of the unpaved main roads: where a highway changes from asphalt to gravel, most did not notice. Almost no paved road was taken for unpaved. No style clearly beat the others. So every style now gives main roads a stronger mark, as in the pictures here. It should be easier to notice, but it has not been tested with readers.</li>
 <li><strong>Distinct from what maps already use.</strong> Many maps draw tracks with dashes, tunnels with a dashed outline, roads under construction with a dashed fill and restricted access with dots. An unpaved road works best when it looks like none of them.</li>
 <li><strong>Quiet at low zoom.</strong> On thin roads patterns blur, so below about 6 pixels of road width a plain tint of the class colour takes over.</li>
 <li><strong>For every reader, on every map.</strong> Colours are tuned per class on white, forest, sand, hillshade and dark backgrounds, and checked for colour blindness.</li>
@@ -316,7 +316,7 @@
 <li><strong>Grain fill</strong>: a fine grain inside the road fill. The approach of OSM Carto, and the most subtle. For maps that can draw fill patterns; it needs a road wide enough to show the grain.</li>
 <li><strong>Dashed centre line</strong>: a thin dashed line along the middle of the road. For vector styles where fill patterns are hard to draw, and for maps with nothing else in the middle of the road (OSM Carto puts access restrictions there).</li>
 <li><strong>Dashed fill</strong>: dashes in a band along the middle of the fill. A calmer version of style 5, for maps with many minor roads.</li>
-<li><strong>Dashed casing</strong>: the outline is dashed, the fill stays continuous, so the road stays one line. White roads also get a light tan fill: a white road with only a dashed outline looked like the tracks of some apps, and on forest its dashes nearly vanished. Not for maps that draw tunnels with a dashed outline.</li>
+<li><strong>Dashed casing</strong>: the outline is dashed, the fill stays continuous, so the road stays one line. White roads also get a light tan fill: a white road with only a dashed outline looked like the tracks of some apps, and on forest its dashes nearly vanished. The tan depends on the background: on a tan map it reads as a slightly darker road, on a light one it stands out as a colour of its own, which clashes on maps that keep tan for tracks, as Americana does. Not for maps that draw tunnels with a dashed outline.</li>
 <li><strong>Dashed fill, full width</strong>: dashes across the whole road, as Americana does. The strongest, and loud in towns, so best where minor roads are few.</li>
 </ol>
 <figure class="fig wide"><div class="slider">
