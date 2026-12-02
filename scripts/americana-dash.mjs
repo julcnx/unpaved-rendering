@@ -1,6 +1,6 @@
 // Americana unpaved dashes on white roads: live style vs other dash colours, for the request in research/outreach/issues/10-americana.md.
 // Usage: node scripts/americana-dash.mjs [--name karon] [--center 7.85262/98.29573] [--colors "hsl(35, 40%, 65%)|hsl(0, 0%, 60%)"] [--zooms 15,16] [--labels "a|b"]
-//   A colour may also be a style expression in JSON (e.g. a zoom step); --labels then names the columns.
+//   A colour may also be a style expression in JSON, or a zoom step "step:C0;15;C1" (C0 below z15, C1 from z15); --labels then names the columns.
 //   → research/examples/screenshots/americana-dash/<name>-<variant>-z{15,16}.png and <name>-grid.png
 //   (close-ups, one column per colour, one row per zoom). Colours are swapped in the page (live style, live tiles).
 import puppeteer from 'puppeteer-core';
@@ -32,7 +32,10 @@ for (const z of zooms) {
       const map = window.map;
       for (const l of map.getStyle().layers) if (l.id.startsWith('road_surface_')) {
         window.orig ??= {}; window.orig[l.id] ??= JSON.stringify(map.getPaintProperty(l.id, 'line-color'));
-        map.setPaintProperty(l.id, 'line-color', JSON.parse(window.orig[l.id].replaceAll(JSON.stringify(OLD), color.startsWith('[') ? color : JSON.stringify(color))));
+        const swap = c => JSON.parse(window.orig[l.id].replaceAll(JSON.stringify(OLD), c.startsWith('[') ? c : JSON.stringify(c)));
+        // "step:C0;15;C1": zoom step, built at the top level (["zoom"] is not allowed inside the class match)
+        const value = color.startsWith('step:') ? ['step', ['zoom'], ...color.slice(5).split(';').map((s, i) => i % 2 ? Number(s) : swap(s))] : swap(color);
+        map.setPaintProperty(l.id, 'line-color', value);
       }
       await new Promise(r => { map.triggerRepaint(); map.once('idle', r); });
       await new Promise(r => setTimeout(r, 1500));
