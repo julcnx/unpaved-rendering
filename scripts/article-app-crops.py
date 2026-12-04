@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'research/examples/screenshots'
 LANDMARKS = {  # app: (screenshot, J, K) in pixels of the 1200 x 800 screenshot, read on a 50 px grid (2026-11-11)
     'americana': ('namibia-z14/americana.png', (600, 400), (712, 598)),
-    'dmd2': ('namibia/dmd2.png', (600, 400), (700, 558)),
+    # DMD2 changed its unpaved look by December (white inside instead of dark): Julien's planner shot, map area only,
+    # 2937 x 2074 at 2x, landmarks read on a 10 px grid (2026-12-04). The 2026-11-09 shot stays as namibia/dmd2.png.
+    'dmd2': ('namibia/dmd2-2026-12-04.png', (1472, 1036), (1678, 1423)),
     'komoot': ('namibia-z14/komoot.png', (818, 398), (935, 598)),
     'mapy-com': ('namibia/mapy-com.png', (400, 400), (515, 600)),
     'humanitarian': ('namibia/humanitarian.png', (600, 400), (722, 600)),
