@@ -29,7 +29,7 @@ The full proposal, with the data, mockups and live demo: https://julcnx.github.i
 
 ## Prepared reply: "DMD2 does it"
 
-DMD2 left out of the post (2026-12-01): in the planner today the C48 is solid, and the dashes seen on 2026-11-09 are gone everywhere (paid or removed, asked in their group, see [research/outreach/issues/11-dmd2.md](../../research/outreach/issues/11-dmd2.md)). If someone comments that DMD2 shows it:
+DMD2 left out of the post (2026-12-01): in the planner today the C48 is solid, and the dashes seen on 2026-11-09 are gone everywhere (paid or removed, asked in their group; answered 2026-12-03: a temporary glitch, now fixed, so the reply below is out of date, see [research/outreach/issues/11-dmd2.md](../../research/outreach/issues/11-dmd2.md)). If someone comments that DMD2 shows it:
 
 Good point, DMD2 is one of the few that marked gravel with dashes, and it's the kind of thing I'm asking other apps for. But on this road the DMD2 planner shows one solid line too, at least for me today, and a few weeks ago I saw the dashes on other roads. Has it changed, or is it in the paid version now? DMD2 users, what do you see at -18.12805, 21.64435?
 
