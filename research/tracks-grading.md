@@ -44,6 +44,29 @@ What a vector style can grade depends on its tiles:
 4. **Few grade roads with the same scale.** CyclOSM, HOT, DMD2 and the OsmAnd overlay do; OSM Carto, Americana and Stegra keep track grading for tracks only.
 5. **Levels are 2 to 6**, with 4 the most common once ungraded is counted; 8 only in OsmAnd's optional overlay.
 
+## Step 2: closed apps (links)
+
+Main view **thailand-1**, 7.83617, 98.31665 at z15 (from [track-spots.md](examples/track-spots.md#thailand-1)): tracks of every `tracktype` from grade1 to grade5, ungraded tracks, a paved track, a `smoothness=very_bad` track ([w971257568](https://www.openstreetmap.org/way/971257568)), and unpaved and Off-road minor roads. The example ways for each combination are in that file, to read the tags under each look. Second view for apps that also grade roads (DMD2): Namutoni, -18.81068, 16.9415 ([data/namibia.json](../data/namibia.json): D3646 secondary with `tracktype=grade3`, tracks grade2 to grade4, `smoothness=very_bad` service roads).
+
+| App | Link (thailand-1) |
+|---|---|
+| DMD2 (log in; no location in the URL: paste the coordinates in the search box) | [open](https://hub.dmdnavigation.com/planner/) |
+| Gaia GPS (Gaia Topo; longitude first) | [open](https://www.gaiagps.com/map/?loc=15/98.31665/7.83617) |
+| Komoot | [open](https://www.komoot.com/plan/@7.83617,98.31665,15z) |
+| Locus Map (LoMaps) | [open](https://web.locusmap.app/en/plan?lat=7.83617&lng=98.31665&z=15&map=hikeBike) |
+| Ride with GPS (no location in the URL: paste the coordinates) | [open](https://ridewithgps.com/routes/new) |
+| Kurviger (marker on the point, zoom in by hand) | [open](https://kurviger.com/en/plan?point=7.83617%2C98.31665) |
+| Mapy.com (outdoor map) | [open](https://mapy.com/en/turisticka?x=98.31665&y=7.83617&z=15) |
+| Strava | [open](https://www.strava.com/maps?sport=All&style=standard&terrain=false&labels=true&poi=true&cPhotos=true&3d=false#15/7.83617/98.31665) |
+| Tracestrack Topo | [open](https://www.openstreetmap.org/#map=15/7.83617/98.31665&layers=P) |
+| MapTiler Outdoor | [open](https://www.maptiler.com/maps/#style=outdoor-v4&mode=2d&position=15/7.83617/98.31665) |
+| Thunderforest Outdoors (no location in the URL: search or pan) | [open](https://www.thunderforest.com/maps/outdoors/preview/) |
+| CalTopo (MapBuilder Topo) | [open](https://caltopo.com/map.html#ll=7.83617,98.31665&z=15&b=mbt) |
+| AllTrails (blocks automated browsers: by hand) | [open](https://www.alltrails.com/explore?b_tl_lat=7.85117&b_tl_lng=98.29065&b_br_lat=7.82117&b_br_lng=98.34265) |
+| OsmAnd web (default style, to compare) | [open](https://osmand.net/map/?#15/7.83617/98.31665) |
+
+For each app, note per combination: colour, dashes, width, and whether it differs from the ungraded track and from an unpaved road.
+
 ## Sources
 
 Code read on 2026-12-04, shallow clones in `research/work/styles/` (not committed):
