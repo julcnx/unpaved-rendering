@@ -17,8 +17,9 @@ LANDMARKS = {  # app: (screenshot, J, K) in pixels of the 1200 x 800 screenshot,
     # DMD2 changed its unpaved look by December (white inside instead of dark): Julien's planner shot, map area only,
     # 2937 x 2074 at 2x, landmarks read on a 10 px grid (2026-12-04). The 2026-11-09 shot stays as namibia/dmd2.png.
     'dmd2': ('namibia/dmd2-2026-12-04.png', (1472, 1036), (1678, 1423)),
-    # Stegra web planner (Map Studio), map only, centred on the spot, 1200 x 800 at 2x (2026-12-04); replaces DMD2 in the figure
-    'stegra': ('namibia/stegra.png', (1201, 796), (1409, 1184)),
+    # Stegra web planner (Map Studio), map only, centred on the spot, 1200 x 800 at 2x (2026-12-04); replaces DMD2 in the figure.
+    # K set so the bend corner (paved leg meets east leg, fitted lines) lands where Americana, Mapy.com and Komoot put it.
+    'stegra': ('namibia/stegra.png', (1197, 796), (1417, 1205)),
     'komoot': ('namibia-z14/komoot.png', (818, 398), (935, 598)),
     'mapy-com': ('namibia/mapy-com.png', (400, 400), (515, 600)),
     'humanitarian': ('namibia/humanitarian.png', (600, 400), (722, 600)),
