@@ -56,7 +56,7 @@ def photo_grid():
             '<figcaption>Main roads tagged unpaved, checked on street-level imagery. Photos: Mapillary contributors, CC BY-SA 4.0.</figcaption></figure>')
 
 
-APPS = [('Show it, keep the class', [('americana', 'Americana'), ('dmd2', 'DMD2')]),
+APPS = [('Show it, keep the class', [('americana', 'Americana'), ('stegra', 'Stegra')]),
         ('Do not show it', [('komoot', 'Komoot'), ('mapy-com', 'Mapy.com')]),
         ('Show it, lose the class', [('osmand-motorcycle', 'OsmAnd Motorcycle (third-party)'), ('ridewithgps', 'Ride with GPS')])]
 
