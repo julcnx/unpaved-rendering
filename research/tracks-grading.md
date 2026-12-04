@@ -1,6 +1,6 @@
 # How apps grade tracks and unpaved roads
 
-Research for Julien's own renderer, not for the article (todo: "Track grading round"). Step 1, 2026-12-04: the rules read from style code, for the styles whose code or style file is open or public. Step 2, screenshots of closed apps, is still to do.
+Research for Julien's own renderer, not for the article (todo: "Track grading round"). Step 1, 2026-12-04: the rules read from style code, for the styles whose code or style file is open or public. Step 2, same day: the closed apps, read from screenshots of one view (below).
 
 Scope: `highway=track` and unpaved roads. Paths only where a style mixes them into the same grading.
 
@@ -44,7 +44,41 @@ What a vector style can grade depends on its tiles:
 4. **Few grade roads with the same scale.** CyclOSM, HOT, DMD2 and the OsmAnd overlay do; OSM Carto, Americana and Stegra keep track grading for tracks only.
 5. **Levels are 2 to 6**, with 4 the most common once ungraded is counted; 8 only in OsmAnd's optional overlay.
 
-## Step 2: closed apps (links)
+## Step 2: closed apps (screenshots)
+
+Read 2026-12-04 from the screenshots of the thailand-1 view: 11 probe ways, each app's shot fitted to the OSM data, then a crop around each way's midpoint. Shots from November, December where the November one did not reach the way (Gaia GPS, Komoot, Strava, MapTiler, Kurviger) and for DMD2's current look.
+
+Probes: tracks [grade1](https://www.openstreetmap.org/way/973511499), [grade3](https://www.openstreetmap.org/way/971045235), [grade4](https://www.openstreetmap.org/way/971303892) (also `motor_vehicle=no`), [grade5](https://www.openstreetmap.org/way/971059350), [ungraded](https://www.openstreetmap.org/way/136704352), [paved](https://www.openstreetmap.org/way/136704368) (concrete, grade1), [horrible](https://www.openstreetmap.org/way/971257568) (`smoothness=horrible`, grade5, `access=no`, `bicycle=yes`), [private](https://www.openstreetmap.org/way/1126432537); unclassified roads [dirt](https://www.openstreetmap.org/way/971257567) and [dirt, horrible, grade3](https://www.openstreetmap.org/way/661257083). The grade2 way runs through a resort and could not be read.
+
+| App | Tracks graded? | Look of tracks | Ungraded, paved | Restricted | Unpaved roads |
+|---|---|---|---|---|---|
+| DMD2 (December) | Yes, colour | White with a dark outline and coloured dashes: grade1 to 4 orange, grade5 red | Ungraded dark brown; paved green | Horrible red (grade5 too); private orange | Dirt green (no `smoothness`, no `tracktype`); horrible grade3 orange |
+| Mapy.com (outdoor) | Yes, dash rhythm | Dark brown, OSM Carto's logic: grade1 solid, dashes shorter down to grade5, horrible dotted | Ungraded dashed; paved solid | No mark seen | White, like paved |
+| Tracestrack Topo | Yes, dash rhythm | Brown, OSM Carto's logic: grade1 solid, then dashes | Ungraded dashed; paved solid | `access=no` pale with a red halo; private pale | Brown dashes inside the white fill |
+| Locus Map (LoMaps) | Two levels | Grade1 white and solid like a small road; grade3 to 5 the same dark grey dashes | Ungraded dashed; paved white | No mark seen | White, like paved |
+| Thunderforest Outdoors | Two levels | Grade1 white and solid; grade3 to 5 white with grey dashes | Ungraded dashed; paved solid | No mark seen | White, like paved |
+| Ride with GPS | No | Beige casing with dark centre dashes, every grade | Ungraded the same; paved solid beige, no dashes | Horrible (`bicycle=yes`) green dashes; private faint grey dots | The same dashes as tracks |
+| Gaia GPS (Gaia Topo) | No | Taupe double dashes, every grade | The same | Horrible red dashes; private normal | Dirt white; horrible drawn as a track (as in the [31-road sample](examples/gaia-tracks.json)) |
+| AllTrails | No | Grey dashes in a white casing | The same | No mark seen | White, like paved |
+| CalTopo (MapBuilder Topo) | No | Black dashes | The same | No mark seen | Thin black solid, like paved |
+| Komoot | No | Cream line with a beige casing | The same | `motor_vehicle=no` and `access=no` thin and dashed, like a path; private normal | White, like paved |
+| Strava | No | Thin cream line | The same | `motor_vehicle=no` thin dashed; `access=no` and private pink | White, like paved |
+| Kurviger | No | Thin pale grey line | The same | No mark seen | White, like paved |
+| MapTiler Outdoor | No | Thin white line | The same | No mark seen | White, like paved |
+
+OsmAnd web showed OSM Carto's tiles at this view, not OsmAnd's own style (same shot pixel for pixel).
+
+What this adds to step 1:
+
+1. **Few closed apps grade tracks.** Mapy.com and Tracestrack follow OSM Carto's dash rhythm, DMD2 uses colour. Locus and Thunderforest only split grade1 from the rest. The other eight draw every track one way; Kurviger and MapTiler sit on OpenMapTiles, which has no `tracktype`.
+2. **Access gets more care than grade.** Komoot, Strava, Gaia, Ride with GPS and Tracestrack all mark restricted tracks, each in its own way; only three grade them.
+3. **Unpaved roads are marked by four:** DMD2 (colour), Ride with GPS (the track dashes), Tracestrack (dashes in the fill) and Gaia (a horrible road becomes a track). The other nine draw them like paved roads.
+4. **DMD2 in Thailand:** `tracktype` sets the colour (grade1 to 4 orange, grade5 red), a road with neither `tracktype` nor `smoothness` is green, as its admin said. The horrible grade3 road is orange, not red: either `tracktype` wins over `smoothness` there, or horrible is orange. The question to DMD2 is still open.
+5. **Smoothness could not be told apart** on tracks: the view has one track with `smoothness`, and it is also grade5 and `access=no`.
+
+Limits: one view in Phuket, about z15; one way per combination; the fit is off by up to about 10 px on some shots, so each crop was checked by eye. Scripts and fits in `research/work/tracks/` (local, gitignored): `register.py`, `refit.py`, `sheet2.py`, `registration.json`.
+
+### Links used
 
 Main view **thailand-1**, 7.83617, 98.31665 at z15 (from [track-spots.md](examples/track-spots.md#thailand-1)): tracks of every `tracktype` from grade1 to grade5, ungraded tracks, a paved track, a `smoothness=very_bad` track ([w971257568](https://www.openstreetmap.org/way/971257568)), and unpaved and Off-road minor roads. The example ways for each combination are in that file, to read the tags under each look. Second view for apps that also grade roads (DMD2): Namutoni, -18.81068, 16.9415 ([data/namibia.json](../data/namibia.json): D3646 secondary with `tracktype=grade3`, tracks grade2 to grade4, `smoothness=very_bad` service roads).
 
