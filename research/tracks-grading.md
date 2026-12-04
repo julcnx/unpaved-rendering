@@ -65,6 +65,8 @@ Main view **thailand-1**, 7.83617, 98.31665 at z15 (from [track-spots.md](exampl
 | AllTrails (blocks automated browsers: by hand) | [open](https://www.alltrails.com/explore?b_tl_lat=7.85117&b_tl_lng=98.29065&b_br_lat=7.82117&b_br_lng=98.34265) |
 | OsmAnd web (default style, to compare) | [open](https://osmand.net/map/?#15/7.83617/98.31665) |
 
+Screenshots: the November track round already has every app here at this view ([screenshots/track-thailand-1/](examples/screenshots/track-thailand-1/), `<app>.png`); Julien's December refresh by hand sits next to them as `<app>-2026-12-04.png` (14 apps, page only, browser bar cut, sign-in pop-up and profile photo blanked; DMD2 and Thunderforest further out than z15). Local only: the `track-*` folders are gitignored.
+
 For each app, note per combination: colour, dashes, width, and whether it differs from the ungraded track and from an unpaved road.
 
 ## Sources
