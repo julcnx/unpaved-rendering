@@ -459,7 +459,7 @@ OK, I dropped the PossibleSynonym idea. Thanks for adding them to your dubious-t
 Post at: https://community.openstreetmap.org/t/150534
 
 ```markdown
-Two weeks on and no objections, so from my side both edits are ready to go. @Mateusz_Konieczny, could you run them when you have time?
+Two weeks on and no objections. @Mateusz_Konieczny, do you consider this settled, and could you run both edits when you have time?
 
 [quote="Mateusz_Konieczny, post:7, topic:150534"]
 well, if this bot is approved and run hopefully number will be low enough to make special handling no longer necessary
