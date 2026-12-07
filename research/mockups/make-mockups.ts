@@ -80,7 +80,9 @@ const SPEC = {
     // offColor: the line on the darker Off-road fill, darker too, so it keeps the contrast it has on Unpaved (3.6 or more; the normal brown fell to 2.0 on red).
     'centre-line': { color: '#8a6440', offColor: '#5e4126', width: 1.8, narrowWidth: 1, narrowBelow: 6, unpavedDash: RHYTHM.unpaved, offroadDash: RHYTHM.offroad,
       // Main roads (pick B, line narrowed from 30% to 20% on 2026-11-16: 30% outweighed the class colour): a line 20% of the fill in the old Off-road brown; Off-road the same line, darker, on the Off-road tint.
-      main: { xWidth: 0.2, color: '#5e4126', offColor: '#382717' } },
+      // 2026-12-07 (Julien): #5e4126 (5 to 9 against the fill, up to 4 px at z17) outweighed the class, as the Americana #1549 lessons
+      // warn; now the minor-road brown, Off-road the minor Off-road brown, and the line at most maxWidth px.
+      main: { xWidth: 0.2, maxWidth: 2.5, color: '#8a6440', offColor: '#5e4126' } },
     // denseShift: Off-road draws the same grain a second time, shifted, so the dots are twice as dense (same dot size). The dots are
     // already near black and cannot get darker with the fill, as the line and the outline of styles 2 and 4 do.
     grain: { scale: 1.5, denseShift: [32, 32], offroadScale: 3, offroadShift: [21, 37],
@@ -191,7 +193,7 @@ const OPTIONS: Record<string, Option> = {
   },
   'centre-line': {
     title: '2. Dashed centre line',
-    note: 'Thin brown line down the middle in long dashes (OSM Carto grade2 rhythm; main roads: wider and darker). Off-road: the same line on a darker tint of the road.',
+    note: 'Thin brown line down the middle in long dashes (OSM Carto grade2 rhythm; main roads: a little wider). Off-road: the same line on a darker tint of the road.',
     road: (s, c) => road(c.fill, c.casing, unpaved(s) ? line(isTinted(c) ? (DARK_MODE ? SPEC.dark.centreLineOff : CL.offColor) : BROWN, W < CL.narrowBelow ? CL.narrowWidth : CL.width, (offroad(s) ? CL.offroadDash : CL.unpavedDash).join(' ')) : ''),
   },
   'dashed-fill': {
@@ -475,8 +477,8 @@ type Pick = { title: string; unpaved: string; off: string; road: (c: Klass, off:
 const PICKS: Record<string, Pick> = {
   grain: { title: '1. Grain fill: C', unpaved: 'grain 2.25 x on the low-zoom tint', off: 'same grain, twice as dense, on the Off-road tint',
     road: (c, off) => road(grainV(c, off ? c.offTint : c.lowTint, MAIN.grain.scale), c.casing, off ? line(grainV(c, '', MAIN.grain.scale, GR.denseShift), W) : '') },
-  'centre-line': { title: '2. Dashed centre line: B', unpaved: `line ${MAIN['centre-line'].xWidth * 100}% of the fill, in the old Off-road colour`, off: 'same line, one step further, on the Off-road tint',
-    road: (c, off) => road(off ? c.offTint : c.fill, c.casing, line(off ? MAIN['centre-line'].offColor : MAIN['centre-line'].color, MAIN['centre-line'].xWidth * W, CL.unpavedDash.join(' '))) },
+  'centre-line': { title: '2. Dashed centre line: B', unpaved: `line ${MAIN['centre-line'].xWidth * 100}% of the fill (at most ${MAIN['centre-line'].maxWidth} px), in the minor-road brown`, off: 'same line, one step further, on the Off-road tint',
+    road: (c, off) => road(off ? c.offTint : c.fill, c.casing, line(off ? MAIN['centre-line'].offColor : MAIN['centre-line'].color, Math.min(MAIN['centre-line'].maxWidth, MAIN['centre-line'].xWidth * W), CL.unpavedDash.join(' '))) },
   'dashed-fill': { title: '3. Dashed fill: A', unpaved: 'dash contrast 1.8', off: 'dash contrast 2.45',
     road: (c, off) => band(c, MAIN['dashed-fill'][off ? 'offDash' : 'dash'][c.id], W * DA.band, DA.unpavedXWidth) },
   'dashed-casing': { title: '4. Dashed casing: A', unpaved: 'outline dashes 14/8', off: 'same outline, darker, on the Off-road tint',

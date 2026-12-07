@@ -219,7 +219,7 @@ export default {
   "styles": {
     "centre-line": {
       "name": "2. Dashed centre line",
-      "note": "Thin brown line down the middle in long dashes (OSM Carto grade2 rhythm; main roads: wider and darker). Off-road: the same line on a darker tint of the road.",
+      "note": "Thin brown line down the middle in long dashes (OSM Carto grade2 rhythm; main roads: a little wider). Off-road: the same line on a darker tint of the road.",
       "color": "#8a6440",
       "offColor": "#5e4126",
       "width": 1.8,
@@ -235,8 +235,9 @@ export default {
       ],
       "main": {
         "xWidth": 0.2,
-        "color": "#5e4126",
-        "offColor": "#382717"
+        "maxWidth": 2.5,
+        "color": "#8a6440",
+        "offColor": "#5e4126"
       }
     },
     "grain": {

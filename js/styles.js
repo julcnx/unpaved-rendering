@@ -116,8 +116,8 @@ export const STYLES = {
     name: CL.name, note: CL.note, minWidth: 5,
     draw: (level, c, w, brown) => level === 'paved' ? {} : {
       fill: off(level) ? { color: offTint(c) } : undefined,
-      // Main roads: a wider, darker line (CL.main), darker again on Off-road.
-      over: [c.main ? { color: c.mainLine[off(level) ? 1 : 0], width: CL.main.xWidth * w, dash: CL.unpavedDash, cap: 'butt' }
+      // Main roads: a wider line (CL.main, at most maxWidth px), darker on Off-road.
+      over: [c.main ? { color: c.mainLine[off(level) ? 1 : 0], width: Math.min(CL.main.maxWidth, CL.main.xWidth * w), dash: CL.unpavedDash, cap: 'butt' }
         : { color: off(level) ? (c.offLine ?? brown) : brown, width: w < CL.narrowBelow ? CL.narrowWidth : CL.width, dash: CL.unpavedDash, cap: 'butt' }],
     },
   },
