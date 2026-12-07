@@ -94,6 +94,14 @@ const CL = S['centre-line'], GR = S.grain, DA = S['dashed-fill'], GA = S['dashed
 // casing; darker dashes (offDash) in the two dashed fills. Dark mode has no measured tints yet: falls back to the dash colour.
 const offTint = (c) => c.offTint ?? c.dash;
 const offDash = (c) => c.offDash ?? c.casing;
+// #rrggbb mix: t = 0 gives a, t = 1 gives b.
+const mix = (a, b, t) => '#' + [1, 3, 5].map((i) =>
+  Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+// Styles 3 and 5 on wide roads: the dash moves toward the fill, gradually from SPEC.highZoom.from to .to px (weight grows with width).
+const HZ = SPEC.highZoom;
+const ease = (dash, c, w) => mix(dash, c.fill, HZ.toFill * Math.min(1, Math.max(0, (w - HZ.from) / (HZ.to - HZ.from))));
+// Style 3 band as a share of the fill: full width at DA.bandFrom[0] px, narrowing to DA.band at DA.bandFrom[1].
+const bandOf = (w) => { const [a, b] = DA.bandFrom; return w <= a ? 1 : w >= b ? DA.band : 1 - (1 - DA.band) * (w - a) / (b - a); };
 export const STYLES = {
   grain: {
     name: GR.name, note: GR.note, minWidth: 6,
@@ -116,13 +124,14 @@ export const STYLES = {
   'dashed-fill': {
     name: DA.name, note: DA.note, minWidth: 3,
     draw: (level, c, w) => ({
-      over: level === 'paved' ? [] : [{ color: c.main ? c.mainDash[off(level) ? 1 : 0] : off(level) ? offDash(c) : c.dash, width: w < DA.bandFromWidth ? w : w * DA.band, dash: DA.unpavedXWidth.map((x) => x * w), cap: 'butt' }],
+      over: level === 'paved' ? [] : [{ color: ease(c.main ? c.mainDash[off(level) ? 1 : 0] : off(level) ? offDash(c) : c.dash, c, w), width: w * bandOf(w), dash: DA.unpavedXWidth.map((x) => x * w), cap: 'butt' }],
     }),
   },
   'dashed-casing': {
     name: GA.name, note: GA.note, minWidth: 3,
-    draw: (level, c) => level === 'paved' ? {} : {
-      casing: { dash: c.main ? GA.main.dash : GA.unpaved, cap: 'butt', color: off(level) ? (c.offGapCasing ?? c.gapCasing) : c.gapCasing },
+    // Dashes in px up to GA.dashScaleFrom px of fill, then growing with the road.
+    draw: (level, c, w) => level === 'paved' ? {} : {
+      casing: { dash: (c.main ? GA.main.dash : GA.unpaved).map((x) => x * Math.max(1, w / GA.dashScaleFrom)), cap: 'butt', color: off(level) ? (c.offGapCasing ?? c.gapCasing) : c.gapCasing },
       fill: off(level) ? { color: offTint(c) } : c.unpavedFill ? { color: c.unpavedFill } : undefined,
     },
   },
@@ -131,7 +140,7 @@ export const STYLES = {
     draw: (level, c, w) => ({
       // White roads: the tan dashes cover most of the road, so the casing is the darker tintCasing, as for a tan fill.
       casing: level !== 'paved' && c.tintCasing ? { color: c.tintCasing } : undefined,
-      over: level === 'paved' ? [] : [{ color: c.main ? c.mainFullDash[off(level) ? 1 : 0] : off(level) ? offDash(c) : (c.fullDash ?? c.dash), width: w, dash: DF.unpavedXWidth.map((x) => x * w), cap: 'butt' }],
+      over: level === 'paved' ? [] : [{ color: ease(c.main ? c.mainFullDash[off(level) ? 1 : 0] : off(level) ? offDash(c) : (c.fullDash ?? c.dash), c, w), width: w, dash: DF.unpavedXWidth.map((x) => x * w), cap: 'butt' }],
     }),
   },
   // Surface first, class second: for off-road maps. Dirt over fill and casing, class-colour dots; below the low-zoom limit a

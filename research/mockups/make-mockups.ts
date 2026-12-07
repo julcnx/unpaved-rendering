@@ -41,6 +41,9 @@ const SPEC = {
   // Below this fill width (px) every style draws a plain tint: lowTint for Unpaved, offTint for Off-road (patterns blur there).
   // Main roads (2026-11-15, Julien): the Unpaved tint was 1.20 to 1.25 against the fill and hard to see; now 1.5, as white roads,
   // and Off-road one 1.35 step darker (light mode; low zoom only, so lowTint and offTint keep their other uses). Sheet: main-roads-low-zoom.png.
+  // Above `from` px of fill width the dashes of styles 3 and 5 move toward the fill, up to `toFill` at `to` px (2026-12-07, Americana
+  // #1549 lesson: the mark grows with the road and gets heavy at z17+). Gradual, so zooming in shows no step. Mockups (11 px) unchanged.
+  highZoom: { from: 14, to: 28, toFill: 0.3 },
   lowZoom: { below: 6, main: { unpaved: { trunk: '#eb8261', primary: '#e9a751', secondary: '#d2d059' }, offroad: { trunk: '#e15d34', primary: '#dc8617', secondary: '#bab315' } } },
   // Dark mode (2026-11-10): on a dark map Off-road is the LIGHTER step. Fills from the demo's dark palette, primary more orange
   // (it read brown). Steps measured the same way as in light mode, going lighter: lowTint and offTint 1.25 each, dash 1.3,
@@ -83,7 +86,7 @@ const SPEC = {
     grain: { scale: 1.5, denseShift: [32, 32], offroadScale: 3, offroadShift: [21, 37],
       // Main roads (pick C): grain 2.25 x on the low-zoom Unpaved tint (lowTint); Off-road twice as dense on the Off-road tint.
       main: { scale: 2.25, onLowTint: true } },
-    'dashed-fill': { unpavedXWidth: xWidth(RHYTHM.unpaved), offroadXWidth: xWidth(RHYTHM.offroad), band: 0.6, bandFromWidth: 6,
+    'dashed-fill': { unpavedXWidth: xWidth(RHYTHM.unpaved), offroadXWidth: xWidth(RHYTHM.offroad), band: 0.6, bandFrom: [6, 11],
       // Main roads (pick A): dash contrast 1.8 against the fill (was 1.3 to 1.4), Off-road 2.45 (a 1.36 step, as before).
       main: { dash: { trunk: '#e56c46', primary: '#e1932d', secondary: '#c3be30' }, offDash: { trunk: '#da4517', primary: '#d47200', secondary: '#aba200' } } },
     // Full width, as Americana draws unpaved roads (and DMD2): same dashes, no band. Lighter Unpaved dash (fullDash, contrast
@@ -103,7 +106,11 @@ const SPEC = {
       // Unpaved fill on white roads (2026-11-12, Julien): the light tan of the low-zoom tint (minor lowTint), so Unpaved is light tan
       // and Off-road the darker tan (offTint) at every zoom. A white fill with a dashed outline looked like the tracks of AllTrails,
       // OpenCycleMap and Thunderforest on light land, and its dashes nearly vanished on forest (D-examples-visuals, style 4).
-      unpavedFill: { minor: '#e2cfb8' },
+      // Main roads (2026-12-07): the same rule, their lowTint. With the plain fill they went from the darker low-zoom tint at z13 to
+      // nearly the Paved look at z14 (Americana #1549 lessons, LOG.md).
+      unpavedFill: { motorway: '#dd7f91', trunk: '#ed9d84', primary: '#eec28b', secondary: '#e4e194', minor: '#e2cfb8' },
+      // Dashes in px up to this fill width, then growing with the road: fixed dashes on a 3 to 5 px outline read as a Carto tunnel at z17+.
+      dashScaleFrom: 11,
       // Main roads (pick A): longer gaps in the outline, 14/8 (was 22/6), for Unpaved and Off-road.
       main: { dash: [14, 8] } },
     // Solid dirt, class dots (2026-11-22, Julien; for off-road maps): the whole road in the dirt colour, casing included, with dots
@@ -129,6 +136,8 @@ const mix = (a: string, b: string, t: number) => '#' + [1, 3, 5].map((i) =>
 // Dashed fill: the fill stays normal (a dark fill is too heavy) and the dashes get darker (offDash, 1.35 or more against the dash).
 const tinted = (c: Klass): Klass => ({ ...c, id: `${c.id}-t`, fill: c.offTint, grainBg: c.offTint, casing: c.tintCasing ?? c.casing });
 const tintedDash = (c: Klass): Klass => ({ ...c, dash: c.offDash, fullDash: c.offDash });
+// Style 3 band as a share of the fill width (see bandFrom).
+const bandOf = (w: number) => { const [a, b] = SPEC.styles['dashed-fill'].bandFrom; return w <= a ? 1 : w >= b ? SPEC.styles['dashed-fill'].band : 1 - (1 - SPEC.styles['dashed-fill'].band) * (w - a) / (b - a); };
 const CL = SPEC.styles['centre-line'], GR = SPEC.styles.grain, DA = SPEC.styles['dashed-fill'], DF = SPEC.styles['dashed-fill-full'], GA = SPEC.styles['dashed-casing'];
 let BROWN = CL.color; // a bit lighter than a contour-line brown, so it does not read as a third dark line
 const TRACK = '#996600'; // OSM Carto @track-fill
@@ -189,12 +198,13 @@ const OPTIONS: Record<string, Option> = {
     title: '3. Dashed fill',
     note: 'Long dashes in a darker class tint, in a centred band (as DMD2; light brown on white; darker on main roads). Off-road: the same dashes, darker.',
     // Dashes in a centred band 60% of the road width, so a thin edge of the normal fill stays along both sides: the road reads
-    // as one road with a pattern, not as Carto construction (full-width blocks). Full width below 6 px, or the band vanishes.
-    road: (s, c) => road(c.fill, c.casing, unpaved(s) ? line(c.dash, W < DA.bandFromWidth ? W : W * DA.band, (offroad(s) ? DA.offroadXWidth : DA.unpavedXWidth).map((x) => x * W).join(' ')) : ''),
+    // as one road with a pattern, not as Carto construction (full-width blocks). Full width at 6 px (bandFrom), narrowing to the band at
+    // 11 px (2026-12-07; it used to jump to 60% at 6 px, so white roads turned from the solid low-zoom tan to white with a thin band).
+    road: (s, c) => road(c.fill, c.casing, unpaved(s) ? line(c.dash, W * bandOf(W), (offroad(s) ? DA.offroadXWidth : DA.unpavedXWidth).map((x) => x * W).join(' ')) : ''),
   },
   'dashed-casing': {
     title: '4. Dashed casing',
-    note: 'Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads); white roads get a light tan fill. Off-road: the same outline on a darker tint.',
+    note: 'Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads), on a fill a shade darker (light tan on white roads). Off-road: the same outline on a darker tint.',
     road: (s, c) => unpaved(s) ? dashedCasing(c, (offroad(s) ? GA.offroad : GA.unpaved).join(' ')) : road(c.fill, c.casing),
   },
   'dashed-fill-full': {
@@ -564,4 +574,4 @@ renderPicks('-dark');
 
 // Style values for the demo, with the titles and notes shown in its menu and legend.
 const styles = Object.fromEntries(Object.entries(SPEC.styles).map(([k, v]) => [k, { name: OPTIONS[k].title, note: OPTIONS[k].note, ...v }]));
-writeFileSync(new URL('./styles.json', import.meta.url), JSON.stringify({ source: 'research/mockups/make-mockups.ts', lowZoom: SPEC.lowZoom, mainRoads: SPEC.mainRoads, classes: SPEC.classes, dark: SPEC.dark, styles }, null, 2) + '\n');
+writeFileSync(new URL('./styles.json', import.meta.url), JSON.stringify({ source: 'research/mockups/make-mockups.ts', lowZoom: SPEC.lowZoom, highZoom: SPEC.highZoom, mainRoads: SPEC.mainRoads, classes: SPEC.classes, dark: SPEC.dark, styles }, null, 2) + '\n');

@@ -16,6 +16,11 @@ export default {
       }
     }
   },
+  "highZoom": {
+    "from": 14,
+    "to": 28,
+    "toFill": 0.3
+  },
   "mainRoads": [
     "trunk",
     "primary",
@@ -264,7 +269,10 @@ export default {
         1.47
       ],
       "band": 0.6,
-      "bandFromWidth": 6,
+      "bandFrom": [
+        6,
+        11
+      ],
       "main": {
         "dash": {
           "trunk": "#e56c46",
@@ -304,7 +312,7 @@ export default {
     },
     "dashed-casing": {
       "name": "4. Dashed casing",
-      "note": "Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads); white roads get a light tan fill. Off-road: the same outline on a darker tint.",
+      "note": "Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads), on a fill a shade darker (light tan on white roads). Off-road: the same outline on a darker tint.",
       "unpaved": [
         22,
         6
@@ -326,8 +334,13 @@ export default {
         "minor": "#575757"
       },
       "unpavedFill": {
+        "motorway": "#dd7f91",
+        "trunk": "#ed9d84",
+        "primary": "#eec28b",
+        "secondary": "#e4e194",
         "minor": "#e2cfb8"
       },
+      "dashScaleFrom": 11,
       "main": {
         "dash": [
           14,
