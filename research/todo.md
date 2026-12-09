@@ -4,7 +4,7 @@ Updated 2026-12-09 (CyclOSM change rendered locally, PR ready to open; styles 3 
 
 ## Next, in this order
 
-1. **CyclOSM** ([1-cyclosm.md](outreach/issues/1-cyclosm.md)): rendered 2026-12-09 on master `844dc7d` (Bolivia F3 and Alberta Hwy 40, C38 dropped as already dashed; images and patch in [outreach/cyclosm/](outreach/cyclosm/)). Left: Julien forks, pushes the `unpaved-surface` branch from the local clone and opens the PR with the draft text and the two z16 images. **OpenMapTiles** ([4-openmaptiles.md](outreach/issues/4-openmaptiles.md)): size test first, or post as is (the text offers to measure). Both texts checked against upstream 2026-11-27: still accurate, nothing changed in the code they cite.
+1. **CyclOSM** ([1-cyclosm.md](outreach/issues/1-cyclosm.md)): rendered 2026-12-09 on master `844dc7d` (Bolivia F3 and Alberta Hwy 40, C38 dropped as already dashed; images and patch in [outreach/cyclosm/](outreach/cyclosm/)). Left: Julien forks, pushes the `unpaved-surface` branch from the local clone and opens the PR with the draft text and the two z16 images. Draft says motorways tagged `concrete:plates` (about 2,400 ways) also get dashes (Julien, 2026-12-09: say it, no SQL guard); CyclOSM's faint dash on coloured fills left for a later issue. **OpenMapTiles** ([4-openmaptiles.md](outreach/issues/4-openmaptiles.md)): size test first, or post as is (the text offers to measure). Both texts checked against upstream 2026-11-27: still accurate, nothing changed in the code they cite.
 2. **Wiki page, diary entry, Facebook post** (under Article, wiki and posts).
 
 ## Waiting on feedback
