@@ -1,5 +1,5 @@
 diff --git a/roads.mss b/roads.mss
-index 635efb2..f8eacee 100644
+index 635efb2..5f0d604 100644
 --- a/roads.mss
 +++ b/roads.mss
 @@ -2455,6 +2455,37 @@
@@ -23,7 +23,7 @@ index 635efb2..f8eacee 100644
 +          [zoom>=16] { surface/line-dasharray: 6,12; }
 +          [zoom>=17] { surface/line-dasharray: 8,16; }
 +
-+          surface/line-color: darken(@standard-fill, @surfaceDarker2); // Darken since it's white.
++          surface/line-color: darken(@motorway-trunk-cycle-fill, 14%); // Same contrast as on white roads (1.33).
 +          [can_bicycle='no'] { surface/line-color: lighten(@standard-nobicycle, @surfaceLighter1); }
 +        }
 +
@@ -32,7 +32,7 @@ index 635efb2..f8eacee 100644
 +          [zoom>=16] { surface/line-dasharray: 14,7; }
 +          [zoom>=17] { surface/line-dasharray: 20,10; }
 +
-+          surface/line-color: darken(@standard-fill, @surfaceDarker1); // Darken since its white.
++          surface/line-color: darken(@motorway-trunk-cycle-fill, 7%); // Same contrast as on white roads (1.26).
 +          [can_bicycle='no'] { surface/line-color: lighten(@standard-nobicycle, @surfaceLighter2); }
 +        }
 +      }
