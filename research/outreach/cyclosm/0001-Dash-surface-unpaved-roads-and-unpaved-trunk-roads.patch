@@ -1,19 +1,18 @@
-From d6dc1b8ca2e7fe31c86d0b2dbbd4d345f90c109c Mon Sep 17 00:00:00 2001
+From bf356a7a2837659e430eb9c90dcbb7b9a92f7a87 Mon Sep 17 00:00:00 2001
 From: Julien Etienne
 Date: Fri, 11 Dec 2026 12:02:05 +0700
 Subject: [PATCH 1/2] Dash surface=unpaved roads, and unpaved trunk roads
 
 surface=unpaved was in none of the surface lists, so it got no dashes.
 Trunk is rendered as motorway, which had no surface rule: it now gets
-the primary's surface dashes, in a darker pink since the grey dash
-almost vanishes on the trunk fill.
+the same surface dashes as primary.
 ---
  roads.mss | 31 +++++++++++++++++++++++++++++++
  views.sql |  2 +-
  2 files changed, 32 insertions(+), 1 deletion(-)
 
 diff --git a/roads.mss b/roads.mss
-index 635efb2..d947bb1 100644
+index 635efb2..c04e938 100644
 --- a/roads.mss
 +++ b/roads.mss
 @@ -2455,6 +2455,37 @@
@@ -37,7 +36,7 @@ index 635efb2..d947bb1 100644
 +          [zoom>=16] { surface/line-dasharray: 6,12; }
 +          [zoom>=17] { surface/line-dasharray: 8,16; }
 +
-+          surface/line-color: darken(@motorway-trunk-cycle-fill, 14%); // Grey would vanish on the pink fill.
++          surface/line-color: darken(@standard-fill, @surfaceDarker2); // Darken since it's white.
 +          [can_bicycle='no'] { surface/line-color: lighten(@standard-nobicycle, @surfaceLighter1); }
 +        }
 +
@@ -46,7 +45,7 @@ index 635efb2..d947bb1 100644
 +          [zoom>=16] { surface/line-dasharray: 14,7; }
 +          [zoom>=17] { surface/line-dasharray: 20,10; }
 +
-+          surface/line-color: darken(@motorway-trunk-cycle-fill, 7%); // Grey would vanish on the pink fill.
++          surface/line-color: darken(@standard-fill, @surfaceDarker1); // Darken since its white.
 +          [can_bicycle='no'] { surface/line-color: lighten(@standard-nobicycle, @surfaceLighter2); }
 +        }
 +      }
