@@ -1,5 +1,19 @@
+From d6dc1b8ca2e7fe31c86d0b2dbbd4d345f90c109c Mon Sep 17 00:00:00 2001
+From: Julien Etienne
+Date: Fri, 11 Dec 2026 12:02:05 +0700
+Subject: [PATCH 1/2] Dash surface=unpaved roads, and unpaved trunk roads
+
+surface=unpaved was in none of the surface lists, so it got no dashes.
+Trunk is rendered as motorway, which had no surface rule: it now gets
+the primary's surface dashes, in a darker pink since the grey dash
+almost vanishes on the trunk fill.
+---
+ roads.mss | 31 +++++++++++++++++++++++++++++++
+ views.sql |  2 +-
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+
 diff --git a/roads.mss b/roads.mss
-index 635efb2..5f0d604 100644
+index 635efb2..d947bb1 100644
 --- a/roads.mss
 +++ b/roads.mss
 @@ -2455,6 +2455,37 @@
@@ -7,7 +21,7 @@ index 635efb2..5f0d604 100644
      [zoom>=17] { line-width: @rdz17_motorway_trunk; }
      [zoom>=18] { line-width: @rdz18_motorway_trunk; }
 +
-+    // Trunk roads are rendered as motorways (views.sql): unpaved trunks get the same surface dashes as primary.
++    // Trunk is rendered as motorway (views.sql): unpaved trunks get the same surface dashes as primary.
 +    [zoom>=14] {
 +      [surface_type='cyclocross'],
 +      [surface_type='mtb'] {
@@ -23,7 +37,7 @@ index 635efb2..5f0d604 100644
 +          [zoom>=16] { surface/line-dasharray: 6,12; }
 +          [zoom>=17] { surface/line-dasharray: 8,16; }
 +
-+          surface/line-color: darken(@motorway-trunk-cycle-fill, 14%); // Same contrast as on white roads (1.33).
++          surface/line-color: darken(@motorway-trunk-cycle-fill, 14%); // Grey would vanish on the pink fill.
 +          [can_bicycle='no'] { surface/line-color: lighten(@standard-nobicycle, @surfaceLighter1); }
 +        }
 +
@@ -32,7 +46,7 @@ index 635efb2..5f0d604 100644
 +          [zoom>=16] { surface/line-dasharray: 14,7; }
 +          [zoom>=17] { surface/line-dasharray: 20,10; }
 +
-+          surface/line-color: darken(@motorway-trunk-cycle-fill, 7%); // Same contrast as on white roads (1.26).
++          surface/line-color: darken(@motorway-trunk-cycle-fill, 7%); // Grey would vanish on the pink fill.
 +          [can_bicycle='no'] { surface/line-color: lighten(@standard-nobicycle, @surfaceLighter2); }
 +        }
 +      }
@@ -53,3 +67,6 @@ index cad2616..ecadfd2 100644
                  THEN 'cyclocross'
              WHEN surface IN ('paved', 'asphalt', 'concrete', 'paving_stones')
                  THEN 'road'
+-- 
+2.39.0
+

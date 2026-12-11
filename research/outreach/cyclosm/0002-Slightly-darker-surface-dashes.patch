@@ -1,0 +1,28 @@
+From a94000e0d6ad3acf7b60fb9c1e2c470910f9aa9c Mon Sep 17 00:00:00 2001
+From: Julien Etienne
+Date: Fri, 11 Dec 2026 12:20:55 +0700
+Subject: [PATCH 2/2] Slightly darker surface dashes
+
+The grey surface dash measured 1.33 against white roads (WCAG luminance
+ratio, line-opacity included), easy to miss. Now 1.41.
+---
+ road-colors.mss | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/road-colors.mss b/road-colors.mss
+index 0d9ef4f..01a830a 100644
+--- a/road-colors.mss
++++ b/road-colors.mss
+@@ -58,7 +58,7 @@
+ 
+ @aeroway: #ddd;
+ 
+-@surfaceDarker1: 10%;
++@surfaceDarker1: 13%;
+ @surfaceLighter1: 20%;
+-@surfaceDarker2: 20%;
++@surfaceDarker2: 24%;
+ @surfaceLighter2: 30%;
+-- 
+2.39.0
+
