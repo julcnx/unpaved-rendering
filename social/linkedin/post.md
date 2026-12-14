@@ -36,11 +36,9 @@ App reports, where each map stands: https://julcnx.github.io/unpaved-rendering/a
 
 ## Images
 
-Reuse the Facebook images in [social/facebook/](../facebook/), in this order (1080 px wide, portrait):
+In this folder, 1080 x 1350 (4:5), re-rendered 2026-12-14 from the current article (styles after the 2026-12-07 fixes, Stegra in the app figure): `node scripts/fb-images.mjs` (writes to social/facebook/; the Facebook files were restored to the posted versions), then each centred on a 1080 x 1350 canvas in the page colour #faf8f4, scaled down only when taller. Upload in this order:
 
-1. `5-styles.png`: the five styles designed (the work, as the cover)
-2. `3-apps.png`: one road in Namibia in six apps (the problem)
-3. `4-table.png`: share of each road class tagged unpaved (the analysis)
-4. `1-photos.png`: main roads, all unpaved (the validation)
-
-`2-slider.gif` (Today/Proposed): LinkedIn may not animate a GIF inside a multi-image post. Leave it out, or post it alone as a reply in the comments.
+1. `1-apps.png`: one road in Namibia in six apps (the problem, matches the hook; fills the frame, so the cover)
+2. `2-styles.png`: the five styles designed (wide, so blank space above and below)
+3. `3-table.png`: share of each road class tagged unpaved (the analysis)
+4. `4-photos.png`: main roads, all unpaved (the validation)
