@@ -1,6 +1,6 @@
 # LinkedIn post
 
-Draft, 2026-12-14. Same voice and layout as Julien's previous LinkedIn post (Strava Heatmap extension, early December 2026): first person, short paragraphs, "Why it matters", bullets, a skills line, the freelance line, links in the first comment, four hashtags. Audience: a professional showcase of Julien's work (data analysis, design, UX research, frontend), for possible clients in maps, mobility and outdoor products; the cause comes second.
+Draft, 2026-12-14. Same voice and layout as Julien's previous LinkedIn post (Strava Heatmap extension, early December 2026): first person, short paragraphs, bullets, a skills line, a soft closing invitation (no "available for work": the previous post had it; no small numbers such as the reader count), links in the first comment, four hashtags. Audience: a professional showcase of Julien's work (data analysis, design, UX research, frontend), for possible clients in maps, mobility and outdoor products; the cause comes second.
 
 Figures from [key-numbers.md](../../research/stats/key-numbers.md), one country per continent: Bolivia, Mongolia, Namibia.
 
@@ -14,16 +14,16 @@ What I built, end to end:
 
 • Data analysis: a pipeline that classifies every road in 54 countries, validated against official statistics and street-level photos
 • Design: five map styles that keep each road's class colour and add one subtle Unpaved signal
-• UX research: a reader test with 35 people. Non-mappers missed more than half of the unpaved main roads, so I reworked the styles around that finding
+• UX research: a reader test showed that people missed more than half of the unpaved main roads, so I reworked the styles around that finding
 • Frontend: an interactive demo with its own canvas map renderer, to compare the styles on real roads
 • A classifier in Lua, SQL and JavaScript with shared tests, so any map can adopt it
 • A review of about 30 map and navigation apps, and changes proposed to the open-source ones
 
-First results: one app maker has applied it to his maps, and a change is under review for CyclOSM, a popular cycling map.
+First result: a change based on it is under review for CyclOSM, a popular cycling map.
 
 This is the kind of work I enjoy most: turning a large dataset into a clear visual answer, then testing it with real users.
 
-If you work on maps, outdoor or mobility products, I'm available for short freelance frontend and UX projects from January 2027.
+If you're building a map, outdoor or mobility product and want a second pair of eyes on how it shows data, I'm happy to talk.
 
 Links in the comments 👇
 
