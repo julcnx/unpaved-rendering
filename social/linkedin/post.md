@@ -6,7 +6,7 @@ Figures from [key-numbers.md](../../research/stats/key-numbers.md), one country 
 
 ## Text
 
-Over the past weeks I designed, built and tested a proposal for how map apps should show unpaved roads. It's called Mind the Surface.
+This year I designed, built and tested a proposal for how map apps should show unpaved roads. It's called Mind the Surface.
 
 The problem: most map apps draw a gravel main road exactly like an asphalt one. Yet across 20 million km of roads in 54 countries, at least a quarter is unpaved: 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia, 95% of secondary roads in Namibia. The data is already in OpenStreetMap. The apps don't show it.
 
