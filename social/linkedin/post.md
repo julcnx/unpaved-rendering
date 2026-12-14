@@ -6,18 +6,18 @@ Figures from [key-numbers.md](../../research/stats/key-numbers.md), one country 
 
 ## Text
 
-This year I designed, built and tested a proposal for how map apps should show unpaved roads. It's called Mind the Surface.
+Most map apps draw a gravel road exactly like an asphalt one. This year I designed, built and tested a fix: Mind the Surface.
 
-The problem: most map apps draw a gravel main road exactly like an asphalt one. Yet across 20 million km of roads in 54 countries, at least a quarter is unpaved: 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia, 95% of secondary roads in Namibia. The data is already in OpenStreetMap. The apps don't show it.
+Across 20 million km of roads in 54 countries, at least a quarter is unpaved: 58% of primary roads in Bolivia, 61% of secondary roads in Mongolia, 95% of secondary roads in Namibia. The data is already in OpenStreetMap. The apps don't show it.
 
 What I built, end to end:
 
 • Data analysis: a pipeline that classifies every road in 54 countries, validated against official statistics and street-level photos
-• Design: five map styles that keep each road's class colour and add one subtle Unpaved signal
+• Design: five map styles that keep each road's usual colour and add one subtle unpaved signal
 • UX research: a reader test showed that people missed more than half of the unpaved main roads, so I reworked the styles around that finding
 • Frontend: an interactive demo with its own canvas map renderer, to compare the styles on real roads
-• A classifier in Lua, SQL and JavaScript with shared tests, so any map can adopt it
-• A review of about 30 map and navigation apps, and changes proposed to the open-source ones
+• Engineering: a classifier in Lua, SQL and JavaScript with shared tests, so any map can adopt it
+• Market review: about 30 map and navigation apps assessed, and changes proposed to the open-source ones
 
 First result: a change based on it is under review for CyclOSM, a popular cycling map.
 
