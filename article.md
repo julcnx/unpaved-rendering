@@ -36,7 +36,7 @@ I classified 20.0 million km of road in 54 countries, from motorways to resident
 - **In absolute length.** Brazil has about 42,000 km of unpaved trunk, primary and secondary roads, Namibia 28,600 km, DR Congo 27,500 km and Australia 27,000 km.
 - **Not only in Africa or South America.** Iceland, Australia, Chile, New Zealand, Finland and Romania all have large unpaved shares on their secondary, tertiary or unclassified roads, and their data is well tagged, so the numbers are solid.
 
-**These numbers are conservative.** I compared them with the last official road statistics of the CIA World Factbook for 34 countries. In 15 the official unpaved share falls inside the OSM range, in 18 it is higher, in 1 it is lower. Where OSM and official figures disagree, the real world has more unpaved road, not less (part of the gap is definition: official figures also count rural tracks that OSM maps as `highway=track`). And where tagging is weakest (India, Indonesia, Myanmar and Vietnam have no surface on 88 to 91% of their roads), the map looks most paved.
+**These numbers are conservative.** I compared them with the last official road statistics of the CIA World Factbook for 34 countries. In 15 the official unpaved share falls inside the OSM range, in 18 it is higher, in 1 it is lower. Where OSM and official figures disagree, the real world has more unpaved road, not less (part of the gap is definition: official figures also count rural tracks that OSM maps as `highway=track`). And where tagging is weakest (India, Indonesia, Myanmar and Vietnam have no surface on 88 to 91% of their roads), the map looks most paved. The gap is global: a [HeiGIT study](https://arxiv.org/abs/2410.19874) found a surface tag on only 33% of OSM road length worldwide, 19% in Asia, and surfaces predicted from Mapillary photos only raise that to 36%.
 
 **The tags hold up on the ground.** I checked 55 roads tagged unpaved on street-level imagery: 41 are unpaved, 9 have been paved since (16%), 5 are mixed.
 
@@ -146,7 +146,7 @@ The demo below draws the five styles on real data, at any of the sample spots or
 
 ## 9. How to help
 
-- **Mappers:** what helps most is `surface` on main roads, updating tags that are out of date, and `smoothness` where a road really is rough. As always, tag what is on the ground, not what makes a map look right: the map should follow the tags, never the other way round.
+- **Mappers:** what helps most is `surface` on main roads, updating tags that are out of date, and `smoothness` where a road really is rough. As always, tag what is on the ground, not what makes a map look right: the map should follow the tags, never the other way round. A proposal to draw untagged main roads as degraded, to push mappers to add a surface, was turned down for OSM Carto, partly for fear of guessed `surface=paved` tags ([issue 4723](https://github.com/openstreetmap-carto/openstreetmap-carto/issues/4723)).
 - **Map and app makers:** if you want to try it, four steps. Classify with a paved whitelist: it is ready in [Lua](https://github.com/julcnx/unpaved-rendering/blob/master/research/classifier/classify.lua) (osm2pgsql flex, tilemaker), [SQL](https://github.com/julcnx/unpaved-rendering/blob/master/research/classifier/classify.sql) (PostgreSQL) and [JavaScript](https://github.com/julcnx/unpaved-rendering/blob/master/js/classify.js), with shared tests. Pick the style that stays distinct from your tracks and tunnels. Keep the class colour. Add Unpaved to the legend, and Off-road if you draw the mark. Then tell me what does not fit your map.
 - **Map users:** find your app in the [App reports](apps/) and ask for it through its channel; once a request is open, support it there.
 - **Everyone:** [discuss it on the OpenStreetMap community forum](https://community.openstreetmap.org/t/draft-for-feedback-showing-unpaved-roads-on-osm-based-maps-without-losing-the-road-class/150052), or report a correction as a [GitHub issue](https://github.com/julcnx/unpaved-rendering/issues).
@@ -173,7 +173,7 @@ It builds on Carto. But most people use apps, and most apps show nothing.
 
 ### Untagged roads are not always paved. Why draw them as paved?
 
-The map shows what is tagged and never guesses ([Limits](#s-7-limits)).
+The map shows what is tagged and never guesses ([Limits](#s-7-limits)). OSM Carto made the same choice: a third style for unknown surface was too hard to design. Its maintainer notes that the paved default favours regions with mostly paved roads ([issue 4724](https://github.com/openstreetmap-carto/openstreetmap-carto/issues/4724), where an unpaved default and a "?" pattern were also suggested). The fix is in the tags, not in the style.
 
 ### A gravel road in Finland is fine for any car. Isn't "Unpaved" alarmist?
 
