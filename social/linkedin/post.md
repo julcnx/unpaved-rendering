@@ -36,7 +36,9 @@ App reports, where each map stands: https://julcnx.github.io/unpaved-rendering/a
 
 ## Images
 
-In this folder, 1080 x 1350 (4:5), re-rendered 2026-12-14 from the current article (styles after the 2026-12-07 fixes, Stegra in the app figure): `node scripts/fb-images.mjs` (writes to social/facebook/; the Facebook files were restored to the posted versions), then each centred on a 1080 x 1350 canvas in the page colour #faf8f4, scaled down only when taller. Upload in this order:
+In this folder, 1080 x 1350 (4:5), re-rendered 2026-12-14 from the current article (styles after the 2026-12-07 fixes, Stegra in the app figure): `node scripts/fb-images.mjs` (writes to social/facebook/; the Facebook files were restored to the posted versions), then each centred on a 1080 x 1350 canvas in the page colour #faf8f4, scaled down only when taller. Posted 2026-12-14 with `2-styles.png` first: LinkedIn shows the first image large in a narrower frame (about 2:3), which cut the sheet's left edge and showed its blank band. `0-before-after.png` (Today above, Proposed below, Namutoni, from article/img/slider-*.jpg; labels centred so a 2:3 crop keeps them) made the same day as the better first image for a repost.
+
+Original order:
 
 1. `1-apps.png`: one road in Namibia in six apps (the problem, matches the hook; fills the frame, so the cover)
 2. `2-styles.png`: the five styles designed (wide, so blank space above and below)
