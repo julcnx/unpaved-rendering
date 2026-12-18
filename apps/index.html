@@ -153,7 +153,7 @@
   <p class="kicker"><a href="../">Mind the Surface</a></p>
   <h1>App reports</h1>
   <p class="sub">How OpenStreetMap-based maps draw unpaved roads, November 2026</p>
-  <p class="byline">By <a href="https://www.openstreetmap.org/user/julcnx">julcnx</a> · Last updated 11 December 2026</p>
+  <p class="byline">By <a href="https://www.openstreetmap.org/user/julcnx">julcnx</a> · Last updated 18 December 2026</p>
 </header>
 
 
@@ -237,6 +237,15 @@
 <td>Brown dashed and dotted lines, no outline; paved tracks drawn as minor roads; paths green dots</td>
 <td>4 in use (tunnels are a pale see-through road with a thin solid outline, no dashes)</td>
 <td><a href="https://community.openstreetmap.org/t/draft-for-feedback-showing-unpaved-roads-on-osm-based-maps-without-losing-the-road-class/150052">OSM forum</a></td>
+</tr>
+<tr id="id-editor">
+<td>iD editor (openstreetmap.org; an editor, not a map for riders)</td>
+<td>yes</td>
+<td>Every road class, from zoom 16 where it shows data: a dashed outline, class colour kept. Paved stone surfaces (<code>sett</code>, <code>paving_stones</code>, <code>bricks</code>, <code>wood</code> and others) get a denser dashed outline</td>
+<td>Full <code>surface</code> and <code>tracktype</code>; a paved whitelist, so unknown values such as <code>laterite</code> are drawn as unpaved. On roads <code>tracktype</code> can overrule <code>surface</code> (<code>asphalt</code> with <code>grade2</code> drawn as unpaved). <code>smoothness</code> is not used</td>
+<td>Tracks: tan fill with a light grey dashed outline, rhythm by <code>tracktype</code>. Paths: no surface styling</td>
+<td>4 in use, without the tan fill (tunnels are see-through with a solid outline)</td>
+<td><a href="https://github.com/openstreetmap/iD/issues">GitHub</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -536,6 +545,11 @@
 <td>Organic Maps, CoMaps</td>
 <td>The map generator already has a paved whitelist</td>
 <td>Nothing: style change only</td>
+</tr>
+<tr>
+<td>iD editor</td>
+<td><code>osmPavedTags</code> in <code>modules/osm/tags.ts</code> is already a paved whitelist</td>
+<td>Nothing for two levels</td>
 </tr>
 <tr>
 <td>Protomaps</td>
