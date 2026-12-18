@@ -18,6 +18,17 @@ const OM_PAVED = set('asphalt', 'cobblestone', 'chipseal', 'concrete', 'grass_pa
   'paving_stones', 'sett', 'brick', 'bricks', 'unhewn_cobblestone', 'wood');
 const OM_VERY_BAD_SMOOTHNESS = set('very_bad', 'horrible', 'very_horrible', 'impassable', 'robust_wheels', 'high_clearance', 'off_road_wheels', 'rough');
 const HOT_PAVED = set('paved', 'paving_stones', 'asphalt', 'concrete');
+const ID_PAVED = set('paved', 'asphalt', 'concrete', 'chipseal', 'concrete:lanes', 'concrete:plates', 'metal', 'tiles');
+const ID_SEMIPAVED = set('bricks', 'cobblestone', 'unhewn_cobblestone', 'sett', 'paving_stones', 'grass_paver', 'metal_grid',
+  'fibre_reinforced_polymer_grate', 'wood');
+
+// iD loops over the tags and the last of `surface` and `tracktype` wins; the API serves tags sorted by key, so `tracktype` wins.
+function idSurface(t: Tags): 'paved' | 'semipaved' | 'unpaved' {
+  let s: 'paved' | 'semipaved' | 'unpaved' = 'paved';
+  if (t.surface) s = ID_SEMIPAVED.has(t.surface) ? 'semipaved' : ID_PAVED.has(t.surface) ? 'paved' : 'unpaved';
+  if (t.tracktype) s = t.tracktype === 'grade1' ? 'paved' : 'unpaved';
+  return s;
+}
 
 function cyclosmType(t: Tags): string {
   const s = t.smoothness, tt = t.tracktype, su = t.surface;
@@ -45,6 +56,8 @@ const RULES: Rule[] = [
     unpaved: (t) => t.surface ? !OM_PAVED.has(t.surface) : !!t.smoothness && OM_VERY_BAD_SMOOTHNESS.has(t.smoothness) },
   { name: 'HOT Humanitarian', source: '[project.yml L343-L351](https://github.com/hotosm/HDM-CartoCSS/blob/ff2bb32dc96e5e450dab052be0df0dff40f1c139/project.yml#L343-L351): 4-value paved whitelist; no surface is paved on main roads, unpaved on unclassified and residential',
     unpaved: (t) => t.surface ? !HOT_PAVED.has(t.surface) : !MAIN.has(t.highway!) },
+  { name: 'iD editor (unpaved casing; semipaved not counted)', source: '[tag_classes.ts L130-L151](https://github.com/openstreetmap/iD/blob/60b1af096/modules/svg/tag_classes.ts#L130-L151), [tags.ts L241-L270](https://github.com/openstreetmap/iD/blob/60b1af096/modules/osm/tags.ts#L241-L270): paved whitelist plus a semipaved list (own, denser dash), `tracktype=grade1` paved; no surface is paved; tracks and paths excluded',
+    unpaved: (t) => idSurface(t) === 'unpaved' },
 ];
 
 type Combos = { country: string; keys: string[]; combos: [(string | null)[], number][] };
