@@ -206,9 +206,14 @@ The numbers come from OpenStreetMap extracts of 54 countries (November 2026), cl
 - The mappers who answered my survey for the [`surface=laterite` proposal](https://wiki.openstreetmap.org/wiki/Proposal:Surface%3Dlaterite), above all on what "unpaved" means on the ground in their countries.
 - Map data [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Official road statistics: CIA World Factbook, last edition with road data, via [factbook.json](https://github.com/factbook/factbook.json) (public domain). Street-level photos: [Mapillary](https://www.mapillary.com/) contributors ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), credited with each photo.
 
-## Versions
+## Version history
 
-- **25 December 2026** · Revised all five styles to keep unpaved main roads closer in colour to paved ones on light maps.
-- **7 December 2026** · Adjusted dash lengths, widths and contrast as roads get wider on screen.
-- **16 November 2026** · Strengthened the markings on main roads in all five styles after the first reader test.
-- **11 November 2026** · First draft with the 54-country analysis, five styles and interactive demo.
+- **25 December 2026** · All five styles: unpaved main roads are now closer in colour to paved ones on light maps, with softer dashes in styles 3 and 5.
+- **18 December 2026** · Added the iD editor, which already draws unpaved roads with a dashed outline.
+- **7 December 2026** · Dashes now adapt to the road width on screen, and the centre line on main roads is lighter and thinner.
+- **4 December 2026** · Added Stegra to the app comparison.
+- **22 November 2026** · First complete version, no longer a draft.
+- **16 November 2026** · Stronger markings on main roads in all five styles, after the reader test.
+- **13 November 2026** · Added the results of the reader test with 22 people.
+- **12 November 2026** · Refined the rules for what counts as unpaved and recalculated the statistics.
+- **11 November 2026** · First draft, with the 54-country analysis, five styles and interactive demo.
