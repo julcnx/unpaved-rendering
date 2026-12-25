@@ -106,20 +106,22 @@ I designed the styles around a few principles from map design and from how peopl
 
 - **Keep the class colour.** The colour says how important a road is, and readers rely on it to find the main route. The surface is added to it, never shown in its place.
 - **Add one signal, not a new kind of road.** Unpaved is a property of the road, so it shows as a pattern on the road, not as a different line.
-- **Readable without a legend.** A broken or grainy line is a common map convention for rougher roads, so the two base levels should read at a glance. That holds for road maps, not for all maps: North American topographic maps use a dashed fill for primary and secondary highways, the roads most likely to be paved. A map should follow one family of maps throughout. In an informal test without a legend, 22 people who don't map (riders and friends) found about four in five unpaved minor roads, but fewer than half of the unpaved main roads: where a highway changes from asphalt to gravel, most did not notice. Almost no paved road was taken for unpaved. No style clearly beat the others. So every style now gives main roads a stronger mark, as in the pictures here. It should be easier to notice, but it has not been tested with readers.
+- **Readable without a legend.** A broken or grainy line is a common map convention for rougher roads, so the two base levels should read at a glance. That holds for road maps, not for all maps: North American topographic maps use a dashed fill for primary and secondary highways, the roads most likely to be paved. A map should follow one family of maps throughout. In a test of the first designs, 22 non-mappers spotted 78% of unpaved minor roads but only 43% of unpaved main roads. They marked just 4% of paved roads as unpaved. No style clearly beat the others.
 - **Distinct from what maps already use.** Many maps draw tracks with dashes, tunnels with a dashed outline, roads under construction with a dashed fill and restricted access with dots. An unpaved road works best when it looks like none of them.
 - **Quiet at low zoom.** On thin roads patterns blur, so below about 6 pixels of road width a plain tint of the class colour takes over.
 - **For every reader, on every map.** Colours are tuned per class on white, forest, sand, hillshade and dark backgrounds, and checked for colour blindness.
 
 <!-- FIGURE: one road at zoom 13, 14 and 16 (low-zoom tint). -->
 
-Following these principles, I designed five styles, from faint to strong. Each fits some maps better than others:
+I wanted the change from asphalt to gravel to stand out without making the gravel stretch look like a more important road. On light maps I borrowed an idea from OSM Carto’s [pattern generator](https://github.com/gravitystorm/openstreetmap-carto/blob/3bbbf135a99136268802630333ab81c7321e4c52/scripts/generate_unpaved_patterns.py#L112-L139). It lightens the background a little to offset the dark grain. I’ve applied the same idea to the grain and dashes on trunk, primary and secondary roads.
 
-1. **Grain fill** is the most subtle option. It needs a map that supports fill patterns and a road wide enough to show the grain. OSM Carto’s dark specks cover only a small part of the road. To offset them, the [pattern generator](https://github.com/gravitystorm/openstreetmap-carto/blob/3bbbf135a99136268802630333ab81c7321e4c52/scripts/generate_unpaved_patterns.py#L112-L139) lightens the background just a little. White fills can’t get any lighter, so those roads look slightly darker when unpaved.
-2. **Dashed centre line**: a thin dashed line along the middle of the road. For vector styles where fill patterns are hard to draw, and for maps with nothing else in the middle of the road (OSM Carto puts access restrictions there).
-3. **Dashed fill**: dashes in a band along the middle of the fill. A calmer version of style 5, for maps with many minor roads. Stegra already draws unpaved roads this way.
-4. **Dashed casing**: the outline is dashed, the fill stays continuous, so the road stays one line. The fill is also a shade darker, a light tan on white roads, so the road reads as unpaved at every zoom: a white road with only a dashed outline looked like the tracks of some apps, and on forest its dashes nearly vanished. The tan depends on the background: on a tan map it reads as a slightly darker road, on a light one it stands out as a colour of its own, which clashes on maps that keep tan for tracks, as Americana does. Not for maps that draw tunnels with a dashed outline. The iD editor already draws unpaved roads this way, without the tan fill.
-5. **Dashed fill, full width**: dashes across the whole road, as Americana does. The strongest, and loud in towns, so best where minor roads are few.
+Here’s how the five styles work.
+
+1. **Grain fill** is the most subtle option. It needs a map that supports fill patterns and a road wide enough to show the grain. White fills can’t get any lighter, so the grain makes white roads look slightly darker.
+2. **Dashed centre line** adds a thin brown line down the middle. It works on maps where fill patterns are hard to draw and the centre is free. OSM Carto already uses that space for access restrictions.
+3. **Dashed fill** puts the dashes in a central band. It leaves the class colour visible along both edges on wider roads. The lighter background made the dashes on main roads stand out too much, so I mixed 25% of the paved colour into them. Stegra already draws unpaved roads this way.
+4. **Dashed casing** breaks the outline and keeps the fill continuous. On main roads the fill is slightly darker than on paved ones, because with the same fill only the outline told them apart. On white roads I use light tan because the dashes alone nearly disappeared on forest. Tan can clash with tracks on maps like Americana. I’d also avoid this style where a dashed outline means a tunnel. The iD editor uses a dashed outline without the tan fill.
+5. **Full-width dashes** run across the whole road, as in Americana. In the demo they cover nearly four fifths of its length. Lightening the gaps alone had little effect, so the dashes on main roads get the same 25% mix. This style can look busy in towns.
 
 <!-- FIGURE: slider, Namibia C38 at Namutoni, No style vs style 4 (demo, hillshade, z16). -->
 
@@ -135,7 +137,7 @@ The demo below draws the five styles on real data, at any of the sample spots or
 
 - **Tile data.** A style can only draw what its tiles carry. OpenMapTiles, used by Americana, MapTiler, Stadia and OpenFreeMap, has no surface below zoom 12, so these maps cannot show unpaved roads in an overview, whatever the style says. Protomaps has no surface at all. Shortbread, OsmAnd and Organic Maps already carry it, so for them it is a style change only (in OsmAnd from zoom 13: its maps have no surface at zoom 12).
 - **The data.** Roads without a surface tag are drawn as paved, and some unpaved tags are out of date (16% in the photo check). `surface=unpaved` says nothing about how rough a road is.
-- **The styles.** They exist as mockups and a demo, not yet in a real app at scale. In a small [reader test](https://github.com/julcnx/unpaved-rendering/blob/master/research/reader-test/README.md), people without a legend missed more than half of the unpaved main roads. The styles now mark main roads more strongly; whether that is enough is not tested yet.
+- **The styles.** They exist as mockups and a demo, not yet in a real app at scale. After the [reader test](https://github.com/julcnx/unpaved-rendering/blob/master/research/reader-test/README.md), I made the markings more prominent on main roads, then adjusted the colours. I haven’t tested the revised styles with readers yet.
 
 ## 8. Future work
 
@@ -203,3 +205,10 @@ The numbers come from OpenStreetMap extracts of 54 countries (November 2026), cl
 - Lukas Sommer (Sommerluk), for the fill pattern of OSM Carto ([PR 3399](https://github.com/openstreetmap-carto/openstreetmap-carto/pull/3399)).
 - The mappers who answered my survey for the [`surface=laterite` proposal](https://wiki.openstreetmap.org/wiki/Proposal:Surface%3Dlaterite), above all on what "unpaved" means on the ground in their countries.
 - Map data [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Official road statistics: CIA World Factbook, last edition with road data, via [factbook.json](https://github.com/factbook/factbook.json) (public domain). Street-level photos: [Mapillary](https://www.mapillary.com/) contributors ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), credited with each photo.
+
+## Versions
+
+- **25 December 2026** · Revised all five styles to keep unpaved main roads closer in colour to paved ones on light maps.
+- **7 December 2026** · Adjusted dash lengths, widths and contrast as roads get wider on screen.
+- **16 November 2026** · Strengthened the markings on main roads in all five styles after the first reader test.
+- **11 November 2026** · First draft with the 54-country analysis, five styles and interactive demo.

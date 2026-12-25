@@ -19,7 +19,7 @@ let LAND = '#f2efe9';
 // White Off-road tints (2026-11-10): a bigger step than the coloured classes (offTint 1.45 over lowTint, offDash 1.8 over the dash) and more saturated.
 // A coloured class gains saturation as it darkens; two pale tans at the usual 1.25 to 1.35 were hard to tell apart.
 // dash colour (luminance contrast 1.3 or more against the fill, 1.4 on red and orange where the dashes looked soft; same hue): a slightly darker tint of the class colour, light brown on white roads (grey would look like Carto construction).
-type Klass = { name: string; id: string; fill: string; casing: string; grainBg: string; grainDot: string; dash: string; tunnel: string; offTint: string; offDash: string; lowTint: string; fullDash: string; tintCasing?: string };
+type Klass = { name: string; id: string; fill: string; casing: string; grainBg: string; grainDot: string; dash: string; tunnel: string; offTint: string; offDash: string; lowTint: string; fullDash: string; markBg?: string; bandBg?: string; tintCasing?: string };
 // One track rhythm for the line styles (centre line and dashed casing), from OSM Carto tracks scaled to our lines:
 // One ladder for roads now and tracks later (Julien's choice, 2026-11-09): Paved solid, Unpaved = long dashes
 // (Carto tracktype=grade2 order), Off-road = medium dashes (grade3 order), with a bigger step than Carto between the
@@ -33,9 +33,9 @@ const SPEC = {
   // Keys are the demo's road classes; `name` is the mockup label. Motorway is not in the mockups, only in the demo.
   classes: {
     motorway: { name: 'Pink', fill: '#e892a2', casing: '#dc2a67', grainBg: '#ea98a2', grainDot: '#420015', dash: '#da768a', tunnel: '#efb3be', offTint: '#d7697e', offDash: '#d0526b', lowTint: '#dd7f91', fullDash: '#db7b8e' },
-    trunk: { name: 'Red', fill: '#f9b29c', casing: '#c84e2f', grainBg: '#f6b598', grainDot: '#511d0f', dash: '#ea8b6e', tunnel: '#fbd3c6', offTint: '#e98667', offDash: '#e3643d', lowTint: '#ed9d84', fullDash: '#ed9980' },
-    primary: { name: 'Orange', fill: '#fcd6a4', casing: '#a06b00', grainBg: '#f6d29c', grainDot: '#563d12', dash: '#e9b066', tunnel: '#fde7c9', offTint: '#e8ac61', offDash: '#df8d23', lowTint: '#eec28b', fullDash: '#ecbc7e' },
-    secondary: { name: 'Yellow', fill: '#f7fabf', casing: '#707d05', grainBg: '#f3efb2', grainDot: '#3f4318', dash: '#e0dc82', tunnel: '#fbfdd8', offTint: '#d0cb44', offDash: '#c4bf31', lowTint: '#e4e194', fullDash: '#e4e194' },
+    trunk: { markBg: '#ffbda7', bandBg: '#ffc2ac', name: 'Red', fill: '#f9b29c', casing: '#c84e2f', grainBg: '#f6b598', grainDot: '#511d0f', dash: '#ea8b6e', tunnel: '#fbd3c6', offTint: '#e98667', offDash: '#e3643d', lowTint: '#ed9d84', fullDash: '#ed9980' },
+    primary: { markBg: '#ffe2af', bandBg: '#ffe6b4', name: 'Orange', fill: '#fcd6a4', casing: '#a06b00', grainBg: '#f6d29c', grainDot: '#563d12', dash: '#e9b066', tunnel: '#fde7c9', offTint: '#e8ac61', offDash: '#df8d23', lowTint: '#eec28b', fullDash: '#ecbc7e' },
+    secondary: { markBg: '#ffffc9', bandBg: '#ffffc9', name: 'Yellow', fill: '#f7fabf', casing: '#707d05', grainBg: '#f3efb2', grainDot: '#3f4318', dash: '#e0dc82', tunnel: '#fbfdd8', offTint: '#d0cb44', offDash: '#c4bf31', lowTint: '#e4e194', fullDash: '#e4e194' },
     minor: { name: 'White', fill: '#ffffff', casing: '#bbbbbb', grainBg: '#ffffff', grainDot: '#46362a', dash: '#dccab0', tunnel: '#f2f2f2', offTint: '#cca979', offDash: '#c18f46', lowTint: '#e2cfb8', fullDash: '#dccab0', tintCasing: '#8f8f8f' },
   },
   // Below this fill width (px) every style draws a plain tint: lowTint for Unpaved, offTint for Off-road (patterns blur there).
@@ -86,11 +86,12 @@ const SPEC = {
     // denseShift: Off-road draws the same grain a second time, shifted, so the dots are twice as dense (same dot size). The dots are
     // already near black and cannot get darker with the fill, as the line and the outline of styles 2 and 4 do.
     grain: { scale: 1.5, denseShift: [32, 32], offroadScale: 3, offroadShift: [21, 37],
-      // Main roads (pick C): grain 2.25 x on the low-zoom Unpaved tint (lowTint); Off-road twice as dense on the Off-road tint.
-      main: { scale: 2.25, onLowTint: true } },
+      // Main roads (pick C): grain 2.25 x on the same background as the centre line; Off-road twice as dense on the Off-road tint.
+      main: { scale: 2.25 } },
     'dashed-fill': { unpavedXWidth: xWidth(RHYTHM.unpaved), offroadXWidth: xWidth(RHYTHM.offroad), band: 0.6, bandFrom: [6, 11],
-      // Main roads (pick A): dash contrast 1.8 against the fill (was 1.3 to 1.4), Off-road 2.45 (a 1.36 step, as before).
-      main: { dash: { trunk: '#e56c46', primary: '#e1932d', secondary: '#c3be30' }, offDash: { trunk: '#da4517', primary: '#d47200', secondary: '#aba200' } } },
+      // Main roads: dash contrast 1.8 against the paved fill, then mixed 25% toward it in OKLab (2026-12-25, the lighter bandBg had
+      // raised the contrast to about 2): 1.6 to 1.8 against bandBg. Off-road 2.45 against the paved fill.
+      main: { dash: { trunk: '#eb7e5d', primary: '#e8a451', secondary: '#d0cd5d' }, offDash: { trunk: '#da4517', primary: '#d47200', secondary: '#aba200' } } },
     // Full width, as Americana draws unpaved roads (and DMD2): same dashes, no band. Lighter Unpaved dash (fullDash, contrast
     // 1.25 against the fill; white keeps the tan dash so it does not fade into the land): full width already covers most of the road.
     // Rhythm kept at 3.6 : 0.98 (2026-11-10): wider gaps (2.4 : 1.2 was tried) make the blocks read as Carto construction, most of all
@@ -108,9 +109,8 @@ const SPEC = {
       // Unpaved fill on white roads (2026-11-12, Julien): the light tan of the low-zoom tint (minor lowTint), so Unpaved is light tan
       // and Off-road the darker tan (offTint) at every zoom. A white fill with a dashed outline looked like the tracks of AllTrails,
       // OpenCycleMap and Thunderforest on light land, and its dashes nearly vanished on forest (D-examples-visuals, style 4).
-      // Main roads (2026-12-07): the same rule, their lowTint. With the plain fill they went from the darker low-zoom tint at z13 to
-      // nearly the Paved look at z14 (Americana #1549 lessons, LOG.md).
-      unpavedFill: { motorway: '#dd7f91', trunk: '#ed9d84', primary: '#eec28b', secondary: '#e4e194', minor: '#e2cfb8' },
+      // Trunk, primary and secondary (2026-12-25): halfway (OKLab) between the paved fill and lowTint, 1.1 darker than paved.
+      unpavedFill: { motorway: '#dd7f91', trunk: '#f3a790', primary: '#f5cc97', secondary: '#ededaa', minor: '#e2cfb8' },
       // Dashes in px up to this fill width, then growing with the road: fixed dashes on a 3 to 5 px outline read as a Carto tunnel at z17+.
       dashScaleFrom: 11,
       // Main roads (pick A): longer gaps in the outline, 14/8 (was 22/6), for Unpaved and Off-road.
@@ -188,7 +188,7 @@ type Option = { title: string; note: string; road: (s: State, c: Klass) => strin
 const OPTIONS: Record<string, Option> = {
   grain: {
     title: '1. Grain fill',
-    note: 'Unpaved: the OSM Carto grain, dark dots in the class hue, 1.5 x larger, on a fill tinted a little toward brown (main roads: 2.25 x, on a darker tint). Off-road: the same grain, twice as dense, on a darker tint.',
+    note: 'Unpaved: the OSM Carto grain, dark dots in the class hue, 1.5 x larger, on a fill tinted a little toward brown (main roads: 2.25 x, on a lighter background in light mode). Off-road: the same grain, twice as dense, on a darker tint.',
     road: (s, c) => road(unpaved(s) ? `url(#grain-${c.id})` : c.fill, c.casing, offroad(s) ? line(`url(#grain2-${c.id})`, W) : unpaved(s) && isTinted(c) ? line(`url(#grainDense-${c.id})`, W) : ''),
   },
   'centre-line': {
@@ -206,7 +206,7 @@ const OPTIONS: Record<string, Option> = {
   },
   'dashed-casing': {
     title: '4. Dashed casing',
-    note: 'Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads), on a fill a shade darker (light tan on white roads). Off-road: the same outline on a darker tint.',
+    note: 'Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads), on a slightly darker fill (light tan on white roads). Off-road: the same outline on a darker tint.',
     road: (s, c) => unpaved(s) ? dashedCasing(c, (offroad(s) ? GA.offroad : GA.unpaved).join(' ')) : road(c.fill, c.casing),
   },
   'dashed-fill-full': {
@@ -475,12 +475,12 @@ const MAIN_LIGHT = Object.fromEntries(Object.entries(SPEC.styles).map(([k, v]) =
 const MAIN = new Proxy({} as Record<string, any>, { get: (_, k: string) => DARK_MODE ? { ...MAIN_LIGHT[k], ...(SPEC.dark.main as any)[k] } : MAIN_LIGHT[k] });
 type Pick = { title: string; unpaved: string; off: string; road: (c: Klass, off: boolean) => string };
 const PICKS: Record<string, Pick> = {
-  grain: { title: '1. Grain fill: C', unpaved: 'grain 2.25 x on the low-zoom tint', off: 'same grain, twice as dense, on the Off-road tint',
-    road: (c, off) => road(grainV(c, off ? c.offTint : c.lowTint, MAIN.grain.scale), c.casing, off ? line(grainV(c, '', MAIN.grain.scale, GR.denseShift), W) : '') },
+  grain: { title: '1. Grain fill: C', unpaved: 'grain 2.25 x', off: 'same grain, twice as dense, on the Off-road tint',
+    road: (c, off) => road(grainV(c, off ? c.offTint : c.markBg ?? c.lowTint, MAIN.grain.scale), c.casing, off ? line(grainV(c, '', MAIN.grain.scale, GR.denseShift), W) : '') },
   'centre-line': { title: '2. Dashed centre line: B', unpaved: `line ${MAIN['centre-line'].xWidth * 100}% of the fill (at most ${MAIN['centre-line'].maxWidth} px), in the minor-road brown`, off: 'same line, one step further, on the Off-road tint',
-    road: (c, off) => road(off ? c.offTint : c.fill, c.casing, line(off ? MAIN['centre-line'].offColor : MAIN['centre-line'].color, Math.min(MAIN['centre-line'].maxWidth, MAIN['centre-line'].xWidth * W), CL.unpavedDash.join(' '))) },
-  'dashed-fill': { title: '3. Dashed fill: A', unpaved: 'dash contrast 1.8', off: 'dash contrast 2.45',
-    road: (c, off) => band(c, MAIN['dashed-fill'][off ? 'offDash' : 'dash'][c.id], W * DA.band, DA.unpavedXWidth) },
+    road: (c, off) => road(off ? c.offTint : c.markBg ?? c.fill, c.casing, line(off ? MAIN['centre-line'].offColor : MAIN['centre-line'].color, Math.min(MAIN['centre-line'].maxWidth, MAIN['centre-line'].xWidth * W), CL.unpavedDash.join(' '))) },
+  'dashed-fill': { title: '3. Dashed fill: A', unpaved: 'Dashes in a central band', off: 'dash contrast 2.45',
+    road: (c, off) => band(off || !c.bandBg ? c : { ...c, fill: c.bandBg }, MAIN['dashed-fill'][off ? 'offDash' : 'dash'][c.id], W * DA.band, DA.unpavedXWidth) },
   'dashed-casing': { title: '4. Dashed casing: A', unpaved: 'outline dashes 14/8', off: 'same outline, darker, on the Off-road tint',
     road: (c, off) => dashedCasing(off ? tinted(c) : c, MAIN['dashed-casing'].dash.join(' ')) },
   'dashed-fill-full': { title: '5. Full width', unpaved: 'Full-width class-coloured dashes', off: 'Darker dashes',

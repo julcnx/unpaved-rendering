@@ -10,7 +10,7 @@ const { motorway, trunk, primary, secondary, minor } = SPEC.classes;
 const S = SPEC.styles;
 // Dashed casing: a darker outline where the normal casing is too close to the fill (red, orange, white).
 // On the darker Off-road fill the outline and the centre line are darker too (offGapCasing, offLine), so they keep their contrast.
-// unpavedFill: the light tan fill of white Unpaved roads in the dashed casing (light mode only).
+// unpavedFill: the darker fill of Unpaved roads in the dashed casing, light tan on white roads (light mode only).
 // main: a main road (SPEC.mainRoads), drawn with the stronger mark of each style's `main` block; mainLine, mainDash and
 // mainFullDash: its centre line and dash colours in the dashed fill and the full width, [Unpaved, Off-road]; lowMain: its
 // low-zoom tints. Dark mode takes these colours from SPEC.dark.main.
@@ -105,9 +105,9 @@ const bandOf = (w) => { const [a, b] = DA.bandFrom; return w <= a ? 1 : w >= b ?
 export const STYLES = {
   grain: {
     name: GR.name, note: GR.note, minWidth: 6,
-    // Main roads: bigger grain on the low-zoom Unpaved tint.
+    // Main roads: bigger grain on the centre-line background.
     draw: (level, c, w, brown, ctx) => level === 'paved' ? {} : {
-      fill: { color: grain(ctx, off(level) ? offTint(c) : c.main ? c.lowTint : c.grainBg, c.grainDot, c.main ? GR.main.scale : GR.scale) },
+      fill: { color: grain(ctx, off(level) ? offTint(c) : c.main ? (c.markBg ?? c.lowTint) : c.grainBg, c.grainDot, c.main ? GR.main.scale : GR.scale) },
       // Off-road: the same grain once more, shifted, so the dots are twice as dense.
       over: off(level) ? [{ color: grain(ctx, null, c.grainDot, c.main ? GR.main.scale : GR.scale, GR.denseShift), width: w, cap: 'butt' }] : [],
     },
@@ -115,7 +115,7 @@ export const STYLES = {
   'centre-line': {
     name: CL.name, note: CL.note, minWidth: 5,
     draw: (level, c, w, brown) => level === 'paved' ? {} : {
-      fill: off(level) ? { color: offTint(c) } : undefined,
+      fill: off(level) ? { color: offTint(c) } : c.markBg ? { color: c.markBg } : undefined,
       // Main roads: a wider line (CL.main, at most maxWidth px), darker on Off-road.
       over: [c.main ? { color: c.mainLine[off(level) ? 1 : 0], width: Math.min(CL.main.maxWidth, CL.main.xWidth * w), dash: CL.unpavedDash, cap: 'butt' }
         : { color: off(level) ? (c.offLine ?? brown) : brown, width: w < CL.narrowBelow ? CL.narrowWidth : CL.width, dash: CL.unpavedDash, cap: 'butt' }],
@@ -124,6 +124,7 @@ export const STYLES = {
   'dashed-fill': {
     name: DA.name, note: DA.note, minWidth: 3,
     draw: (level, c, w) => ({
+      fill: level !== 'paved' && !off(level) && c.bandBg ? { color: c.bandBg } : undefined,
       over: level === 'paved' ? [] : [{ color: ease(c.main ? c.mainDash[off(level) ? 1 : 0] : off(level) ? offDash(c) : c.dash, c, w), width: w * bandOf(w), dash: DA.unpavedXWidth.map((x) => x * w), cap: 'butt' }],
     }),
   },

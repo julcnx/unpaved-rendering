@@ -41,6 +41,8 @@ export default {
       "fullDash": "#db7b8e"
     },
     "trunk": {
+      "markBg": "#ffbda7",
+      "bandBg": "#ffc2ac",
       "name": "Red",
       "fill": "#f9b29c",
       "casing": "#c84e2f",
@@ -54,6 +56,8 @@ export default {
       "fullDash": "#ed9980"
     },
     "primary": {
+      "markBg": "#ffe2af",
+      "bandBg": "#ffe6b4",
       "name": "Orange",
       "fill": "#fcd6a4",
       "casing": "#a06b00",
@@ -67,6 +71,8 @@ export default {
       "fullDash": "#ecbc7e"
     },
     "secondary": {
+      "markBg": "#ffffc9",
+      "bandBg": "#ffffc9",
       "name": "Yellow",
       "fill": "#f7fabf",
       "casing": "#707d05",
@@ -242,7 +248,7 @@ export default {
     },
     "grain": {
       "name": "1. Grain fill",
-      "note": "Unpaved: the OSM Carto grain, dark dots in the class hue, 1.5 x larger, on a fill tinted a little toward brown (main roads: 2.25 x, on a darker tint). Off-road: the same grain, twice as dense, on a darker tint.",
+      "note": "Unpaved: the OSM Carto grain, dark dots in the class hue, 1.5 x larger, on a fill tinted a little toward brown (main roads: 2.25 x, on a lighter background in light mode). Off-road: the same grain, twice as dense, on a darker tint.",
       "scale": 1.5,
       "denseShift": [
         32,
@@ -254,8 +260,7 @@ export default {
         37
       ],
       "main": {
-        "scale": 2.25,
-        "onLowTint": true
+        "scale": 2.25
       }
     },
     "dashed-fill": {
@@ -276,9 +281,9 @@ export default {
       ],
       "main": {
         "dash": {
-          "trunk": "#e56c46",
-          "primary": "#e1932d",
-          "secondary": "#c3be30"
+          "trunk": "#eb7e5d",
+          "primary": "#e8a451",
+          "secondary": "#d0cd5d"
         },
         "offDash": {
           "trunk": "#da4517",
@@ -318,7 +323,7 @@ export default {
     },
     "dashed-casing": {
       "name": "4. Dashed casing",
-      "note": "Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads), on a fill a shade darker (light tan on white roads). Off-road: the same outline on a darker tint.",
+      "note": "Class-coloured fill, outline in long dashes (as Gaia GPS tracks, class kept; longer gaps on main roads), on a slightly darker fill (light tan on white roads). Off-road: the same outline on a darker tint.",
       "unpaved": [
         22,
         6
@@ -341,9 +346,9 @@ export default {
       },
       "unpavedFill": {
         "motorway": "#dd7f91",
-        "trunk": "#ed9d84",
-        "primary": "#eec28b",
-        "secondary": "#e4e194",
+        "trunk": "#f3a790",
+        "primary": "#f5cc97",
+        "secondary": "#ededaa",
         "minor": "#e2cfb8"
       },
       "dashScaleFrom": 11,
