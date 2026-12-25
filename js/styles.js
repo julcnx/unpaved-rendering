@@ -22,7 +22,7 @@ const dirtDark = (key) => ({ ...dirtCore(key), dirt: [DD.dark.unpaved, DD.dark.o
 const isMain = (key) => SPEC.mainRoads?.includes(key) ?? false;
 const pair = (m, key) => [m.dash[key], m.offDash[key]];
 const mainOf = (key, m) => isMain(key) && { main: true, mainLine: [m['centre-line'].color, m['centre-line'].offColor],
-  mainDash: pair(m['dashed-fill'], key), mainFullDash: pair(m['dashed-fill-full'], key), lowMain: [m.lowZoom.unpaved[key], m.lowZoom.offroad[key]] };
+  mainDash: pair(m['dashed-fill'], key), mainFullGap: m['dashed-fill-full'].gap?.[key], mainFullDash: pair(m['dashed-fill-full'], key), lowMain: [m.lowZoom.unpaved[key], m.lowZoom.offroad[key]] };
 const LIGHT_MAIN = { lowZoom: SPEC.lowZoom.main, 'centre-line': S['centre-line'].main, 'dashed-fill': S['dashed-fill'].main, 'dashed-fill-full': S['dashed-fill-full'].main };
 const withGapCasing = (key, c) => ({ ...c, gapCasing: S['dashed-casing'].casing[key], offGapCasing: S['dashed-casing'].offCasing[key], offLine: S['centre-line'].offColor, unpavedFill: S['dashed-casing'].unpavedFill?.[key], ...dirtLight(key),
   ...mainOf(key, LIGHT_MAIN) });
@@ -138,6 +138,7 @@ export const STYLES = {
   'dashed-fill-full': {
     name: DF.name, note: DF.note, minWidth: 3,
     draw: (level, c, w) => ({
+      fill: level !== 'paved' && !off(level) && c.mainFullGap ? { color: c.mainFullGap } : undefined,
       // White roads: the tan dashes cover most of the road, so the casing is the darker tintCasing, as for a tan fill.
       casing: level !== 'paved' && c.tintCasing ? { color: c.tintCasing } : undefined,
       over: level === 'paved' ? [] : [{ color: ease(c.main ? c.mainFullDash[off(level) ? 1 : 0] : off(level) ? offDash(c) : (c.fullDash ?? c.dash), c, w), width: w, dash: DF.unpavedXWidth.map((x) => x * w), cap: 'butt' }],

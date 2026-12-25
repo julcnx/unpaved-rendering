@@ -96,9 +96,9 @@ const SPEC = {
     // Rhythm kept at 3.6 : 0.98 (2026-11-10): wider gaps (2.4 : 1.2 was tried) make the blocks read as Carto construction, most of all
     // on white roads (tan blocks, white gaps). The cost: a way shorter than one period shows no gap (see options-junction).
     'dashed-fill-full': { unpavedXWidth: xWidth(RHYTHM.unpaved), offroadXWidth: xWidth(RHYTHM.offroad),
-      // Main roads (pick A, softened): dash contrast 1.45 (was 1.25; 1.6 left no room for Off-road). Off-road: the class offDash on red
-      // and orange (a 1.32 step), darker on yellow (#bcb61c, 1.35; offDash was only 1.23 over the new dash).
-      main: { dash: { trunk: '#ec8666', primary: '#ebab58', secondary: '#d5d361' }, offDash: { trunk: '#e3643d', primary: '#df8d23', secondary: '#bcb61c' } } },
+      // Light mode: mix the previous dashes 25% toward paved in OKLab. Raise gap OKLCH lightness by 0.075.
+      main: { gap: { trunk: '#ffcab4', primary: '#ffefbc', secondary: '#ffffc9' },
+        dash: { trunk: '#f09174', primary: '#efb66c', secondary: '#dddd7b' }, offDash: { trunk: '#e3643d', primary: '#df8d23', secondary: '#bcb61c' } } },
     // Dashed casing, the fill stays continuous: the dashed outline of Gaia GPS tracks, with the class kept.
     // Casing colour for the dashed outline: darker on red and orange (the normal casing is close to the fill),
     // darker on white (OSM Carto tertiary casing), or the dashes fade.
@@ -483,8 +483,8 @@ const PICKS: Record<string, Pick> = {
     road: (c, off) => band(c, MAIN['dashed-fill'][off ? 'offDash' : 'dash'][c.id], W * DA.band, DA.unpavedXWidth) },
   'dashed-casing': { title: '4. Dashed casing: A', unpaved: 'outline dashes 14/8', off: 'same outline, darker, on the Off-road tint',
     road: (c, off) => dashedCasing(off ? tinted(c) : c, MAIN['dashed-casing'].dash.join(' ')) },
-  'dashed-fill-full': { title: '5. Full width: A, softened', unpaved: 'dash contrast 1.45 (A was 1.6)', off: 'a 1.32 to 1.35 step darker',
-    road: (c, off) => band(c, MAIN['dashed-fill-full'][off ? 'offDash' : 'dash'][c.id], W, DF.unpavedXWidth) },
+  'dashed-fill-full': { title: '5. Full width', unpaved: 'Full-width class-coloured dashes', off: 'Darker dashes',
+    road: (c, off) => band(off || DARK_MODE ? c : { ...c, fill: MAIN['dashed-fill-full'].gap[c.id] }, MAIN['dashed-fill-full'][off ? 'offDash' : 'dash'][c.id], W, DF.unpavedXWidth) },
 };
 
 // One row per style, four frames: current Unpaved, current Off-road, new Unpaved, new Off-road. Same roads and widths as

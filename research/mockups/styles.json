@@ -298,10 +298,15 @@
         1.47
       ],
       "main": {
+        "gap": {
+          "trunk": "#ffcab4",
+          "primary": "#ffefbc",
+          "secondary": "#ffffc9"
+        },
         "dash": {
-          "trunk": "#ec8666",
-          "primary": "#ebab58",
-          "secondary": "#d5d361"
+          "trunk": "#f09174",
+          "primary": "#efb66c",
+          "secondary": "#dddd7b"
         },
         "offDash": {
           "trunk": "#e3643d",
