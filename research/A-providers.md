@@ -264,6 +264,8 @@ Each open provider's paved/unpaved rule, copied from its source, run on the same
 | HOT Humanitarian | 99.5% | 99.9% | Over-marks: untagged unclassified and residential count as unpaved (9.3 million km), and `chipseal`, `sett`, `concrete:plates` too |
 | iD editor (added 2026-12-18) | 99.6% | 99.7% | Paved whitelist, close to ours. Misses: `surface=asphalt` with very bad `smoothness` (1,706 km on main roads), `surface=unpaved` or `gravel` with `tracktype=grade1` (`tracktype` wins); extras: `asphalt` with `grade2` or `grade3` (656 km on main roads). Semipaved roads (35,000 km, a denser dash) not counted as unpaved |
 
+**iD tag order check (2026-12-31).** In iD 2.43.0 at z18 and z19, [way 103481810](https://www.openstreetmap.org/way/103481810) (secondary, asphalt, grade2) had a dashed casing and [way 262668591](https://www.openstreetmap.org/way/262668591) (unclassified, gravel, grade1) a solid casing. Both arrived with `surface` before `tracktype`. Reversing only those keys in the browser’s local copy of the API response switched the first to solid and the second to dashed. The [classification loop](https://github.com/openstreetmap/iD/blob/f70423b3aae8e70af9f7a18e215ac8aa2fc7eb57/modules/svg/tag_classes.ts#L130-L151) overwrites the previous result. Actual `highway=track` ways use a separate branch. Related [iD issue #10780](https://github.com/openstreetmap/iD/issues/10780).
+
 What this changes:
 
 1. **The whitelist ask is small for OSM Carto and OpenMapTiles**: their lists already cover 99.2% of Unpaved km. A whitelist mainly protects against new and local values; the measurable gains are `laterite` (Carto) and `tracktype` without surface. For OpenMapTiles the zoom limit matters more.
