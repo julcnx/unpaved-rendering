@@ -1,13 +1,13 @@
 # App reports
 
-*How OpenStreetMap-based maps draw unpaved roads, November 2026*
+*How OpenStreetMap-based maps draw unpaved roads, November and December 2026*
 
 <!--
 Built into apps/index.html by scripts/build-article.py. Keep it fair and factual: app makers will read their own row.
 Sources, code links and screenshots: research/A-providers.md and research/examples/screenshots/.
 -->
 
-How each map draws a road that changes from paved to unpaved. The web maps were compared on six such roads (Namibia C38, Bolivia RN3, Nepal NH48, Iceland 54, Australia 27, Alberta 40, zoom 15); the phone apps were checked by hand. The proposal and the five styles are in the [article](../).
+How each map draws a road that changes from paved to unpaved. Biking Network was checked separately near Walvis Bay in December. The other web maps were compared on six such roads (Namibia C38, Bolivia RN3, Nepal NH48, Iceland 54, Australia 27, Alberta 40, zoom 15); the phone apps were checked by hand. The proposal and the five styles are in the [article](../).
 
 **Data** says what the map's data or tiles know about the surface, so whether a change is a style change only. **Tracks and paths** says how the map draws `highway=track` and paths, which an Unpaved signal on roads is best kept distinct from; they were compared on seven more views full of them (Thailand and Switzerland, zoom 15 and 14). **Styles that fit** lists the article's five styles (1 grain fill, 2 dashed centre line, 3 dashed fill, 4 dashed casing, 5 dashed fill full width) that look like none of the map's tracks, paths or tunnels; "4 on main roads" means the dashed outline only on red, orange and yellow roads. "To check" means not verified yet; corrections are welcome as a [GitHub issue](https://github.com/julcnx/unpaved-rendering/issues).
 
@@ -35,7 +35,7 @@ How each map draws a road that changes from paved to unpaved. The web maps were 
 
 | Map | Open source | Unpaved on main roads | Data | Tracks and paths | Styles that fit | Where to ask |
 |---|---|---|---|---|---|---|
-| Biking Network | no | On the optional [Surface map](https://biking.network/route/ias5undcaa3w/?map=surface), colour shows surface instead of road class. Near Walvis Bay, paved roads are slate, dirt roads brown and roads without a recorded surface grey. The maker reports brown dashes on Bike paths and no distinction on the default map | OpenMapTiles via OpenFreeMap. The legend also distinguishes paving, cobbles and gravel | To check | Keep surface colours on Surface. Try 1 or 3 on the default map | [Maker’s notes](https://github.com/julcnx/unpaved-rendering/issues/1) |
+| Biking Network | no | Near Walvis Bay the same road is plain white on Clean, marked with brown dashes on Bike paths and coloured brown on [Surface](https://biking.network/route/ias5undcaa3w/?map=surface). Surface uses slate for asphalt or concrete and grey for missing data. The maker reports this applies to all road classes. The route line covered the C14 itself | OpenMapTiles via OpenFreeMap. The Surface legend also distinguishes paving, cobbles and gravel | Bike paths uses blue dashes for bike paths without asphalt and brown dashes for dirt or gravel roads. Tracks not checked | Keep surface colours on Surface. Try 1 or 3 on Clean | [Maker’s notes](https://github.com/julcnx/unpaved-rendering/issues/1) |
 | Humanitarian (HOT) | yes | Every class from zoom 11, but the road takes the residential colour, so an unpaved primary looks like a minor street | Paved whitelist; untagged unclassified and residential roads count as unpaved | Same fill as its unpaved roads, plus dashes; paths dots | Keep the class colour; then 1, 2, or 4 on main roads | None: the repository is archived (read-only, last change 2021), so no new issues; [#104](https://github.com/hotosm/HDM-CartoCSS/issues/104) asked for this in 2014 |
 | Ride with GPS | no | Drawn as dashed brown lines, like tracks | Paved or unpaved, from zoom 10; untagged roads and values it does not know, such as `laterite`, count as paved | Two brown dashed lines on a pale fill, like its unpaved roads | 1, 3; 4 on main roads | [Help center](https://support.ridewithgps.com) |
 | OsmAnd Motorcycle styles (third-party plugin, not by OsmAnd) | yes | Primary to residential with a gravel or dirt surface drawn like tracks; motorway and trunk never | Full `surface` and `tracktype` | Five colour categories by surface and track type: green dashes for dirt and tracks without a grade, brown for easier ones; paths red dashes. Unpaved roads below trunk take the track colour and width | 1, 3, 4, on the road's own class colour instead of the track look | [GitHub discussion #22](https://github.com/OsmAnd-Rendering/Motorcycle/discussions/22) |
