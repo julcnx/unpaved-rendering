@@ -152,14 +152,14 @@
 <header class="wrap">
   <p class="kicker"><a href="../">Mind the Surface</a></p>
   <h1>App reports</h1>
-  <p class="sub">How OpenStreetMap-based maps draw unpaved roads, November 2026</p>
-  <p class="byline">By <a href="https://www.openstreetmap.org/user/julcnx">julcnx</a> · Last updated 31 December 2026</p>
+  <p class="sub">How OpenStreetMap-based maps draw unpaved roads, November 2026 to January 2027</p>
+  <p class="byline">By <a href="https://www.openstreetmap.org/user/julcnx">julcnx</a> · Last updated 1 January 2027</p>
 </header>
 
 
 
 <article class="article">
-<p>How each map draws a road that changes from paved to unpaved. Biking Network was checked in December near Walvis Bay and on Namibia C38 and Bolivia RN3 at zoom 15. The other web maps were compared on six such roads (Namibia C38, Bolivia RN3, Nepal NH48, Iceland 54, Australia 27, Alberta 40, zoom 15); the phone apps were checked by hand. The proposal and the five styles are in the <a href="../">article</a>.</p>
+<p>How each map draws a road that changes from paved to unpaved. Biking Network was checked in December near Walvis Bay and on Namibia C38 and Bolivia RN3 at zoom 15. For OpenFreeMap and OSM Liberty, I checked the style files, inspected the tiles on C38 and RN3 and rendered both Liberty styles at Namutoni. The other web maps were compared on six such roads (Namibia C38, Bolivia RN3, Nepal NH48, Iceland 54, Australia 27, Alberta 40, zoom 15); the phone apps were checked by hand. The proposal and the five styles are in the <a href="../">article</a>.</p>
 <p><strong>Data</strong> says what the map's data or tiles know about the surface, so whether a change is a style change only. <strong>Tracks and paths</strong> says how the map draws <code>highway=track</code> and paths, which an Unpaved signal on roads is best kept distinct from; they were compared on seven more views full of them (Thailand and Switzerland, zoom 15 and 14). <strong>Styles that fit</strong> lists the article's five styles (1 grain fill, 2 dashed centre line, 3 dashed fill, 4 dashed casing, 5 dashed fill full width) that look like none of the map's tracks, paths or tunnels; "4 on main roads" means the dashed outline only on red, orange and yellow roads. "To check" means not verified yet; corrections are welcome as a <a href="https://github.com/julcnx/unpaved-rendering/issues">GitHub issue</a>.</p>
 <h2 id="s-show-it-keep-the-class">Show it, keep the class</h2>
 <div class="scroll"><table>
@@ -227,7 +227,7 @@
 <td>A list of unpaved values that includes <code>laterite</code>; a value it does not know is drawn as paved (seen on test roads)</td>
 <td>Brown dashes; its unpaved minor roads look close to them</td>
 <td>2 already used on secondary roads. Also 1, 3 or 4 on main roads</td>
-<td><a href="https://github.com/tracestrack/tracestrack-topo-map/issues">GitHub</a></td>
+<td><a href="https://github.com/tracestrack/tracestrack-topo-map/issues/77">Request #77</a></td>
 </tr>
 <tr id="cycle-travel">
 <td>cycle.travel</td>
@@ -493,6 +493,24 @@
 <td>1</td>
 <td><a href="https://help.caltopo.com/hc/en-us/community/topics/4416797631899-Feature-Requests">Feature requests</a></td>
 </tr>
+<tr id="openfreemap">
+<td>OpenFreeMap (Liberty, Bright, Positron)</td>
+<td>yes</td>
+<td>None of the three styles uses the surface field</td>
+<td>Paved and unpaved in the same road class on C38 and RN3 at tile zoom 14</td>
+<td>Liberty draws tracks as thin solid lines and paths as white dashes</td>
+<td>2 on Liberty</td>
+<td><a href="https://github.com/hyperknot/openfreemap-styles/issues/31">Request #31 and Liberty comparison</a></td>
+</tr>
+<tr id="osm-liberty">
+<td>OSM Liberty (upstream)</td>
+<td>yes</td>
+<td>No change where asphalt meets gravel on C38</td>
+<td>Tested with the same OpenFreeMap tiles</td>
+<td>Solid tracks and dashed paths</td>
+<td>2, keeping the road outline continuous</td>
+<td><a href="https://github.com/maputnik/osm-liberty/issues/184">Request #184 and comparison</a></td>
+</tr>
 <tr id="protomaps-basemap">
 <td>Protomaps basemap</td>
 <td>yes</td>
@@ -500,7 +518,7 @@
 <td>No surface in the tiles: a schema change comes first</td>
 <td>Thin plain lines</td>
 <td>Any, after a schema change</td>
-<td><a href="https://github.com/protomaps/basemaps/issues">GitHub</a></td>
+<td><a href="https://github.com/protomaps/basemaps/issues/654">Request #654</a></td>
 </tr>
 </tbody>
 </table></div>

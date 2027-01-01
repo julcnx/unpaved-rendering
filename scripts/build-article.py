@@ -177,5 +177,5 @@ build('article.md', 'index.html', 'Mind the Surface',
       'A proposal for OpenStreetMap-based maps', 'Mind the Surface', 'A main road is not always paved', hero=True)
 build('apps.md', 'apps/index.html', 'App reports: Mind the Surface',
       'How OpenStreetMap-based maps and apps draw unpaved roads today, app by app.',
-      '<a href="../">Mind the Surface</a>', 'App reports', 'How OpenStreetMap-based maps draw unpaved roads, November 2026',
+      '<a href="../">Mind the Surface</a>', 'App reports', 'How OpenStreetMap-based maps draw unpaved roads, November 2026 to January 2027',
       hero=False, body_class='apps-page')
